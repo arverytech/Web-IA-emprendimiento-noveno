@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>EmprendeNB · AVA v2 · IED Nicolás Buenaventura</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --azul:#003B8E;--azul2:#1254C5;--azulc:#E8F0FB;--azulm:#C2D4F5;
+  --am:#FFD700;--am2:#FFC107;
+  --vd:#16A34A;--vdc:#DCFCE7;
+  --rj:#DC2626;--rjc:#FEE2E2;
+  --nr:#EA580C;
+  --gs:#F1F5F9;--gs2:#E2E8F0;--gs3:#94A3B8;
+  --tx:#1E293B;--tx2:#475569;
+  --bl:#FFFFFF;
+  --sh:0 4px 20px rgba(0,59,142,.12);
+  --sh2:0 8px 32px rgba(0,59,142,.2);
+  --r:14px;--rs:8px;--rl:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--gs);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#002870 0%,var(--azul) 50%,var(--azul2) 100%);position:sticky;top:0;z-index:200;box-shadow:0 3px 24px rgba(0,0,0,.3);}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.escudo{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--am),var(--am2));display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:16px;color:var(--azul);box-shadow:0 2px 10px rgba(255,215,0,.4);flex-shrink:0;overflow:hidden;}
+.brand-txt h1{font-family:'Fredoka One',cursive;font-size:18px;color:#fff;line-height:1.1;}
+.brand-txt p{font-size:10px;color:rgba(255,255,255,.72);margin-top:1px;}
+.hdr-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.xp-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:5px 12px;display:flex;align-items:center;gap:6px;}
+.xp-n{font-family:'Fredoka One',cursive;font-size:16px;color:var(--am);}
+.xp-l{font-size:10px;color:rgba(255,255,255,.8);font-weight:700;}
+.nv-b{background:var(--am);color:var(--azul);border-radius:20px;padding:4px 10px;font-weight:900;font-size:11px;white-space:nowrap;}
+.pg-gl{background:rgba(0,0,0,.18);padding:4px 14px;}
+.pg-in{display:flex;align-items:center;gap:8px;}
+.pg-bar{flex:1;height:6px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden;}
+.pg-fill{height:100%;background:linear-gradient(90deg,var(--am),#FF9F1C);border-radius:10px;transition:width .8s ease;}
+.pg-pct{font-size:10px;color:var(--am);font-weight:800;min-width:30px;text-align:right;}
+.tabs{display:flex;overflow-x:auto;background:rgba(0,0,0,.18);scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:9px 13px;color:rgba(255,255,255,.62);font-weight:800;font-size:11px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.tab:hover{color:#fff;background:rgba(255,255,255,.07);}
+.tab.active{color:var(--am);border-bottom-color:var(--am);background:rgba(255,255,255,.1);}
+.tab .ck{width:13px;height:13px;background:var(--vd);color:#fff;border-radius:50%;font-size:8px;display:inline-flex;align-items:center;justify-content:center;}
+
+/* SECCIONES */
+.sec{display:none;padding:14px;animation:fu .3s ease;}
+.sec.active{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* NICO BAR */
+.nico-bar{display:flex;align-items:flex-start;gap:12px;background:var(--azulc);border-left:4px solid var(--azul);border-radius:0 var(--r) var(--r) 0;margin:0 0 14px;padding:12px 14px;}
+.nico-n{font-weight:900;font-size:12px;color:var(--azul);margin-bottom:3px;}
+.nico-m{font-size:13px;line-height:1.6;color:#334155;}
+.tip-box{background:var(--am);color:var(--azul);border-radius:var(--rs);padding:8px 12px;font-size:12px;font-weight:700;margin-top:8px;display:flex;align-items:flex-start;gap:6px;}
+
+/* PASO */
+.paso{background:var(--bl);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh);border-left:4px solid var(--azulm);}
+.paso.act{border-left-color:var(--azul);}
+.paso.done{border-left-color:var(--vd);}
+.paso-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;font-weight:900;font-size:12px;margin-bottom:8px;}
+.paso.done .paso-n{background:var(--vd);}
+.paso h3{font-family:'Fredoka One',cursive;font-size:17px;color:var(--azul);margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.paso p{font-size:13px;line-height:1.7;color:var(--tx2);margin-bottom:8px;}
+.paso ul{margin:4px 0 8px 16px;}
+.paso ul li{font-size:13px;line-height:1.9;color:var(--tx2);}
+.concepto{background:var(--azulc);border-radius:var(--rs);padding:10px 12px;margin:8px 0;font-size:12px;line-height:1.7;}
+.concepto strong{color:var(--azul);}
+.ej{background:#fffbeb;border:1px dashed var(--am2);border-radius:var(--rs);padding:10px 12px;margin:8px 0;font-size:12px;line-height:1.7;}
+.ej::before{content:"📌 Ejemplo: ";font-weight:900;color:var(--nr);}
+.alerta{background:#fff7ed;border:1px solid #fed7aa;border-radius:var(--rs);padding:10px 12px;margin:8px 0;font-size:12px;font-weight:700;color:#9a3412;}
+.alerta::before{content:"⚠️ "}
+
+/* CARD */
+.card{background:var(--bl);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh);}
+.ct{font-family:'Fredoka One',cursive;font-size:18px;color:var(--azul);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+
+/* INPUTS */
+.ig{margin-bottom:12px;}
+.ig label{display:block;font-weight:800;font-size:12px;color:var(--tx2);margin-bottom:4px;}
+.ig input,.ig select,.ig textarea{width:100%;padding:10px 12px;border:2px solid var(--gs2);border-radius:var(--rs);font-family:'Nunito',sans-serif;font-size:13px;transition:border .2s;outline:none;color:var(--tx);}
+.ig input:focus,.ig select:focus,.ig textarea:focus{border-color:var(--azul);}
+.ig textarea{min-height:70px;resize:vertical;}
+.ig .hint{font-size:11px;color:var(--gs3);margin-top:3px;}
+.placeholder-hint{font-size:11px;color:var(--azul);font-weight:700;margin-top:3px;background:var(--azulc);padding:4px 8px;border-radius:6px;display:inline-block;}
+
+/* BOTONES */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:var(--rs);border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;transition:all .2s;text-decoration:none;}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05);}
+.btn-az{background:var(--azul);color:#fff;box-shadow:0 3px 10px rgba(0,59,142,.25);}
+.btn-am{background:var(--am);color:var(--azul);box-shadow:0 3px 10px rgba(255,215,0,.3);}
+.btn-vd{background:var(--vd);color:#fff;}
+.btn-gs{background:var(--gs2);color:var(--tx2);}
+.btn-sm{padding:7px 13px;font-size:12px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.btn-full{width:100%;justify-content:center;}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;gap:4px;border-radius:30px;padding:4px 12px;font-weight:800;font-size:12px;margin:3px;}
+.bdg-az{background:var(--azulc);color:var(--azul);}
+.bdg-vd{background:var(--vdc);color:var(--vd);}
+.bdg-am{background:#fef9c3;color:#92400e;}
+
+/* TABLA */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0;}
+.tbl th{background:var(--azul);color:#fff;padding:9px 10px;text-align:left;font-size:11px;font-weight:800;}
+.tbl th:first-child{border-radius:var(--rs) 0 0 0;}
+.tbl th:last-child{border-radius:0 var(--rs) 0 0;}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--gs2);vertical-align:top;line-height:1.5;}
+.tbl tr:nth-child(even) td{background:#f8faff;}
+.tbl .ttl td{background:var(--azulc);font-weight:900;color:var(--azul);}
+.tbl-step{counter-reset:step;}
+.tbl-step td:first-child::before{counter-increment:step;content:counter(step);background:var(--azul);color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;margin-right:6px;}
+
+/* PROMPTS IA */
+.pw{background:var(--bl);border-radius:var(--r);border-left:4px solid var(--azul);padding:14px;margin-bottom:12px;}
+.pw .herr{font-size:10px;font-weight:800;border-radius:20px;padding:3px 10px;display:inline-block;margin-bottom:6px;}
+.h-can{background:#00c4b4;color:#fff;}
+.h-ide{background:#7c3aed;color:#fff;}
+.h-ff{background:#0057ff;color:#fff;}
+.h-cap{background:#ff004f;color:#fff;}
+.h-sun{background:#1a1a1a;color:#fff;}
+.h-ms{background:#0078d4;color:#fff;}
+.h-rm{background:#20b954;color:#fff;}
+.h-ig{background:linear-gradient(90deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;}
+.h-tt{background:#000;color:#fff;}
+.pw h4{font-weight:900;font-size:13px;color:var(--azul);margin-bottom:6px;}
+.pbox{background:#f8faff;border:1.5px solid var(--gs2);border-radius:var(--rs);padding:10px 12px;font-size:12px;line-height:1.9;color:#334155;cursor:pointer;transition:background .15s;}
+.pbox:hover{background:var(--azulc);}
+.pvar{background:var(--am);color:var(--azul);border-radius:4px;padding:1px 6px;font-weight:900;font-size:11px;}
+.ped{background:var(--am);color:var(--azul);border:none;border-radius:4px;padding:1px 5px;font-family:'Nunito',sans-serif;font-weight:900;font-size:12px;min-width:70px;max-width:180px;cursor:text;}
+.cambia-nota{background:#fff7ed;border:1px solid #fed7aa;border-radius:var(--rs);padding:7px 10px;font-size:11px;color:#9a3412;font-weight:700;margin-top:6px;}
+.cambia-nota::before{content:"✏️ Personaliza: "}
+
+/* HERRAMIENTAS IA */
+.ia-link{display:flex;align-items:center;gap:10px;background:#fff;border-radius:var(--rs);padding:12px;margin-bottom:8px;border:2px solid var(--gs2);cursor:pointer;transition:all .2s;text-decoration:none;color:inherit;}
+.ia-link:hover{border-color:var(--azul);transform:translateX(3px);}
+.ia-icon{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ia-n{font-weight:900;font-size:13px;color:var(--azul);}
+.ia-d{font-size:11px;color:var(--gs3);}
+.g-tag{background:var(--vdc);color:var(--vd);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:900;flex-shrink:0;}
+
+/* GUION */
+.gn{background:linear-gradient(135deg,#002870 0%,var(--azul) 100%);border-radius:var(--r);padding:16px;margin-bottom:14px;}
+.gn h3{font-family:'Fredoka One',cursive;font-size:16px;color:var(--am);margin-bottom:4px;}
+.gn-tag{background:rgba(255,255,255,.14);border-radius:20px;padding:3px 10px;font-size:11px;color:rgba(255,255,255,.9);display:inline-block;margin-bottom:10px;}
+.gn-l{background:rgba(255,255,255,.1);border-radius:var(--rs);padding:9px 12px;margin:5px 0;font-size:12px;color:#fff;line-height:1.6;}
+.gn-l strong{color:var(--am);display:block;font-size:10px;font-weight:900;margin-bottom:2px;}
+.gn-copy{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:var(--rs);padding:7px 13px;font-size:11px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;transition:all .2s;margin-top:8px;}
+.gn-copy:hover{background:rgba(255,255,255,.28);}
+
+/* ETIQUETA */
+.et-wrap{display:flex;justify-content:center;margin:12px 0;}
+.et-el{border:3px solid var(--azul);border-radius:16px;padding:16px;width:240px;text-align:center;background:#fff;}
+.et-ico{font-size:36px;margin-bottom:4px;}
+.et-nm{font-family:'Fredoka One',cursive;font-size:22px;color:var(--azul);}
+.et-sl{font-size:11px;color:var(--gs3);font-style:italic;margin:2px 0 8px;}
+.et-dv{height:3px;background:var(--azul);border-radius:2px;margin:6px 0;}
+.et-in{font-size:10px;text-align:left;line-height:1.7;color:#444;}
+.et-ft{font-size:9px;color:var(--gs3);margin-top:6px;line-height:1.5;}
+
+/* AVATAR */
+.av-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.av-prev{background:var(--azulc);border-radius:var(--r);padding:14px;text-align:center;}
+.av-prev p{font-size:10px;color:var(--gs3);margin-top:8px;line-height:1.5;}
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:5px 0;}
+.ob{padding:7px 4px;border:2px solid var(--gs2);border-radius:var(--rs);background:#fff;cursor:pointer;font-size:11px;font-weight:700;text-align:center;transition:all .2s;color:var(--tx2);}
+.ob:hover,.ob.sel{border-color:var(--azul);background:var(--azulc);color:var(--azul);}
+.cr{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0;align-items:center;}
+.cs{width:26px;height:26px;border-radius:6px;cursor:pointer;border:3px solid transparent;transition:all .2s;flex-shrink:0;}
+.cs.sel{border-color:#1E293B;transform:scale(1.15);}
+.ci{width:26px;height:26px;border:none;border-radius:6px;cursor:pointer;padding:0;}
+
+/* STORYBOARD */
+.sb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.sf{background:var(--azulc);border-radius:var(--rs);padding:10px;text-align:center;border:2px solid var(--gs2);position:relative;}
+.sf-n{position:absolute;top:-8px;left:-8px;background:var(--azul);color:#fff;width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+.sf-i{font-size:24px;margin-bottom:4px;}
+.sf-t{font-weight:900;font-size:11px;color:var(--azul);margin-bottom:3px;}
+.sf-d{font-size:10px;color:var(--tx2);line-height:1.5;}
+
+/* TRIVIA */
+.tv-s{font-family:'Fredoka One',cursive;font-size:36px;color:var(--azul);text-align:center;margin:8px 0;}
+.tv-q{background:var(--azulc);border-radius:var(--rs);padding:14px;margin:10px 0;font-weight:700;font-size:14px;text-align:center;}
+.tv-os{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tv-o{padding:11px;background:#fff;border:2px solid var(--gs2);border-radius:var(--rs);cursor:pointer;font-weight:700;font-size:12px;text-align:center;transition:all .2s;line-height:1.4;}
+.tv-o:hover{border-color:var(--azul);background:var(--azulc);}
+.tv-o.ok{border-color:var(--vd);background:var(--vdc);color:var(--vd);}
+.tv-o.mal{border-color:var(--rj);background:var(--rjc);color:var(--rj);}
+.tv-fb{text-align:center;font-weight:900;font-size:14px;min-height:22px;margin:6px 0;color:var(--azul);}
+
+/* LOGROS */
+.lg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.lg{text-align:center;padding:10px 6px;border-radius:var(--rs);border:2px solid var(--gs2);background:#fff;}
+.lg.unl{border-color:var(--am);background:#fffbeb;}
+.lg.lck{opacity:.4;filter:grayscale(1);}
+.lg-i{font-size:26px;margin-bottom:3px;}
+.lg-n{font-size:10px;font-weight:900;color:var(--tx2);line-height:1.3;}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:22px;}
+.tl::before{content:'';position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:linear-gradient(var(--azul),var(--am));}
+.tl-i{position:relative;margin-bottom:14px;}
+.tl-d{position:absolute;left:-19px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--gs2);border:2.5px solid #fff;box-shadow:0 0 0 2px var(--gs2);}
+.tl-d.done{background:var(--vd);box-shadow:0 0 0 2px var(--vd);}
+.tl-d.now{background:var(--am);box-shadow:0 0 0 2px var(--am);animation:pls 1.5s infinite;}
+.tl-d.fire{background:var(--rj);box-shadow:0 0 0 2px var(--rj);}
+@keyframes pls{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
+.tl-b{background:#fff;border-radius:var(--rs);padding:10px 12px;box-shadow:var(--sh);}
+.tl-f{font-size:10px;color:var(--gs3);font-weight:700;}
+.tl-t{font-weight:900;font-size:13px;color:var(--azul);margin:1px 0;}
+.tl-ds{font-size:11px;color:var(--tx2);line-height:1.5;}
+
+/* MINUTA */
+.mn-doc{background:#fffdf5;border:1px solid #e2d59a;border-radius:var(--r);padding:20px;font-size:12px;line-height:2;color:#333;}
+.mn-doc h3{font-size:14px;text-align:center;font-weight:900;margin-bottom:12px;color:var(--azul);line-height:1.5;}
+
+/* COSTOS */
+.cr-box{background:var(--azulc);border-radius:var(--rs);padding:12px;margin:10px 0;}
+.cr-num{font-family:'Fredoka One',cursive;font-size:22px;color:var(--azul);}
+.cr-lbl{font-size:11px;color:var(--gs3);font-weight:700;}
+
+/* WA BOX */
+.wa{background:#dcf8c6;border-radius:var(--rs);padding:14px;font-size:13px;line-height:1.8;font-family:monospace;border:1px solid #a7d9a0;}
+
+/* RED SOCIAL CARDS */
+.red-card{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh);border-top:4px solid var(--azul);}
+.red-card.ig{border-top-color:#E1306C;}
+.red-card.tt{border-top-color:#000;}
+.red-card.wa{border-top-color:#25D366;}
+.red-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.red-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.red-titulo{font-family:'Fredoka One',cursive;font-size:17px;}
+.red-sub{font-size:11px;color:var(--gs3);}
+.pasos-lista{counter-reset:ps;}
+.paso-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--gs2);}
+.paso-item:last-child{border-bottom:none;}
+.paso-item::before{counter-increment:ps;content:counter(ps);background:var(--azul);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px;}
+.paso-item.ig::before{background:#E1306C;}
+.paso-item.tt::before{background:#000;}
+.paso-item.wa::before{background:#25D366;}
+.paso-txt{flex:1;}
+.paso-txt strong{display:block;font-size:13px;font-weight:800;color:var(--tx);margin-bottom:2px;}
+.paso-txt span{font-size:11px;color:var(--tx2);line-height:1.5;}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:16px;}
+.modal-ov.open{display:flex;}
+.modal-bx{background:#fff;border-radius:var(--rl);padding:28px 22px;max-width:340px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:pi .3s cubic-bezier(.34,1.56,.64,1);text-align:center;}
+@keyframes pi{from{transform:scale(.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.m-ico{font-size:52px;margin-bottom:8px;}
+.m-tit{font-family:'Fredoka One',cursive;font-size:22px;color:var(--azul);margin-bottom:6px;}
+.m-msg{font-size:14px;color:var(--tx2);margin-bottom:6px;}
+.m-xp{font-family:'Fredoka One',cursive;font-size:28px;color:var(--vd);margin-bottom:14px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--azul);color:#fff;border-radius:30px;padding:10px 20px;font-weight:700;font-size:13px;opacity:0;transition:all .3s;z-index:1000;white-space:nowrap;box-shadow:var(--sh2);pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* COLOR PICKER */
+.cp-row{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0;align-items:center;}
+
+/* RESPONSIVE */
+@media(max-width:430px){.av-grid{grid-template-columns:1fr;}.tv-os{grid-template-columns:1fr;}.lg-grid{grid-template-columns:repeat(3,1fr);}.sb-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="brand">
+      <!-- ESCUDO NB con Nico mini -->
+      <div class="escudo">
+        <svg width="48" height="48" viewBox="0 0 48 48">
+          <!-- Cara Nico -->
+          <circle cx="24" cy="20" r="13" fill="#C68642"/>
+          <!-- Cabello rizado -->
+          <ellipse cx="24" cy="10" rx="12" ry="7" fill="#1a0800"/>
+          <circle cx="14" cy="12" r="4" fill="#1a0800"/>
+          <circle cx="34" cy="12" r="4" fill="#1a0800"/>
+          <!-- Ojos -->
+          <circle cx="20" cy="20" r="2.5" fill="#1a1a1a"/>
+          <circle cx="28" cy="20" r="2.5" fill="#1a1a1a"/>
+          <circle cx="20.8" cy="19.2" r="0.9" fill="#fff"/>
+          <circle cx="28.8" cy="19.2" r="0.9" fill="#fff"/>
+          <!-- Sonrisa -->
+          <path d="M19 24 Q24 28 29 24" stroke="#1a1a1a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Cuerpo uniforme azul -->
+          <rect x="14" y="34" width="20" height="12" rx="3" fill="#003B8E"/>
+          <rect x="20" y="33" width="8" height="5" rx="2" fill="#C68642"/>
+          <!-- Mochila -->
+          <rect x="34" y="32" width="8" height="10" rx="3" fill="#FFD700"/>
+          <rect x="36" y="35" width="4" height="2" rx="1" fill="#003B8E"/>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <h1>🚀 EmprendeNB</h1>
+        <p>IED Nicolás Buenaventura · Grado 9° · Santa Marta</p>
+      </div>
+    </div>
+    <div class="hdr-r">
+      <div class="xp-pill">
+        <span class="xp-n" id="xp-num">0</span>
+        <span class="xp-l">XP</span>
+      </div>
+      <div class="nv-b">Nv.<span id="nv-num">1</span></div>
+    </div>
+  </div>
+  <div class="pg-gl">
+    <div class="pg-in">
+      <span style="font-size:10px;color:rgba(255,255,255,.7);font-weight:700;flex-shrink:0;">Progreso</span>
+      <div class="pg-bar"><div class="pg-fill" id="pg-fill" style="width:0%"></div></div>
+      <span class="pg-pct" id="pg-pct">0%</span>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <div class="tab active" onclick="goTab(0)">🏠 Inicio</div>
+    <div class="tab" onclick="goTab(1)">💡 Producto</div>
+    <div class="tab" onclick="goTab(2)">🏷️ Marca</div>
+    <div class="tab" onclick="goTab(3)">📄 Empresa</div>
+    <div class="tab" onclick="goTab(4)">🏷️ Etiqueta</div>
+    <div class="tab" onclick="goTab(5)">💰 Costos</div>
+    <div class="tab" onclick="goTab(6)">📱 Marketing</div>
+    <div class="tab" onclick="goTab(7)">📲 Redes</div>
+    <div class="tab" onclick="goTab(8)">🧑‍🎤 Avatar</div>
+    <div class="tab" onclick="goTab(9)">🎬 Story</div>
+    <div class="tab" onclick="goTab(10)">🏅 Logros</div>
+  </div>
+</div>
+
+<!-- TOAST / MODAL -->
+<div class="toast" id="toast"></div>
+<div class="modal-ov" id="modal">
+  <div class="modal-bx">
+    <div class="m-ico" id="m-ico">🎉</div>
+    <div class="m-tit" id="m-tit">¡Logro desbloqueado!</div>
+    <div class="m-msg" id="m-msg">¡Lo lograste!</div>
+    <div class="m-xp" id="m-xp">+100 XP</div>
+    <button class="btn btn-am btn-full" onclick="closeModal()">¡Dale parce, sigo! 💪</button>
+  </div>
+</div>
+<!-- ===== NICO SVG HELPER ===== -->
+<svg style="display:none" id="nico-svg-src">
+  <!-- referencia, se dibuja inline en cada barra -->
+</svg>
+
+<!-- ===== FUNCIÓN NICO BAR ===== -->
+<script>
+function nicoBar(msg){
+  return `<div class="nico-bar">
+    <svg width="54" height="60" viewBox="0 0 54 60" style="flex-shrink:0">
+      <!-- Cuerpo uniforme -->
+      <rect x="12" y="38" width="30" height="20" rx="5" fill="#003B8E"/>
+      <!-- Cuello -->
+      <rect x="21" y="33" width="12" height="8" rx="3" fill="#C68642"/>
+      <!-- Cara -->
+      <ellipse cx="27" cy="24" rx="14" ry="15" fill="#C68642"/>
+      <!-- Cabello rizado afro-caribeño -->
+      <ellipse cx="27" cy="13" rx="14" ry="9" fill="#1a0800"/>
+      <circle cx="15" cy="16" r="5" fill="#1a0800"/>
+      <circle cx="39" cy="16" r="5" fill="#1a0800"/>
+      <circle cx="20" cy="11" r="4" fill="#1a0800"/>
+      <circle cx="34" cy="11" r="4" fill="#1a0800"/>
+      <!-- Ojos expresivos -->
+      <ellipse cx="22" cy="23" rx="3" ry="3.2" fill="#1a1a1a"/>
+      <ellipse cx="32" cy="23" rx="3" ry="3.2" fill="#1a1a1a"/>
+      <circle cx="23" cy="21.8" r="1.1" fill="#fff"/>
+      <circle cx="33" cy="21.8" r="1.1" fill="#fff"/>
+      <!-- Sonrisa -->
+      <path d="M20 29 Q27 34 34 29" stroke="#1a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- Dientes -->
+      <rect x="22" y="29" width="10" height="4" rx="2" fill="#fff"/>
+      <!-- Brazos -->
+      <rect x="1" y="39" width="11" height="14" rx="5" fill="#003B8E"/>
+      <rect x="42" y="39" width="11" height="14" rx="5" fill="#003B8E"/>
+      <!-- Manos -->
+      <circle cx="6" cy="56" r="4" fill="#C68642"/>
+      <circle cx="48" cy="56" r="4" fill="#C68642"/>
+      <!-- Mochila amarilla -->
+      <rect x="38" y="36" width="10" height="13" rx="4" fill="#FFD700"/>
+      <rect x="40" y="40" width="6" height="2" rx="1" fill="#003B8E"/>
+      <!-- Celular en mano -->
+      <rect x="2" y="50" width="7" height="9" rx="2" fill="#1a1a1a"/>
+      <rect x="3" y="51" width="5" height="7" rx="1" fill="#60a5fa"/>
+    </svg>
+    <div>
+      <div class="nico-n">👦🏽 Nico — Tu guía emprendedor</div>
+      <div class="nico-m">${msg}</div>
+    </div>
+  </div>`;
+}
+</script>
+
+<!-- ===== TAB 0: INICIO ===== -->
+<div class="sec active" id="s0">
+
+  <div id="nico-inicio"></div>
+
+  <!-- HERO PRODUCTO -->
+  <div style="background:linear-gradient(135deg,#003B8E 0%,#1254C5 100%);border-radius:var(--r);padding:20px;margin-bottom:14px;position:relative;overflow:hidden;">
+    <div style="position:absolute;right:-20px;top:-20px;width:140px;height:140px;background:rgba(255,215,0,.08);border-radius:50%;"></div>
+    <div style="position:absolute;right:20px;top:10px;font-size:80px;line-height:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3));">🥑</div>
+    <div style="color:#fff;max-width:65%;">
+      <div style="font-family:'Fredoka One',cursive;font-size:22px;line-height:1.2;margin-bottom:6px;">Awa-K-Te Flow<br/><span style="font-size:13px;opacity:.8;font-family:'Nunito',sans-serif;">La Revolución del Oro Verde</span></div>
+      <div style="font-size:11px;opacity:.75;line-height:1.6;">Malteada artesanal de aguacate con maracuyá • IED Nicolás Buenaventura • Santa Marta 🇨🇴</div>
+      <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="bdg bdg-am">🌿 Diferencial único</span>
+        <span class="bdg" style="background:rgba(255,255,255,.15);color:#fff;font-size:11px;">📍 Santa Marta</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="paso act">
+    <div class="paso-n">1</div>
+    <h3>🎯 ¿Qué vamos a hacer?</h3>
+    <p>En este AVA (Ambiente Virtual de Aprendizaje) van a crear una empresa estudiantil <strong>de verdad</strong>. No es una tarea cualquiera — van a producir, vender y ganar dinero real en los descansos del colegio.</p>
+    <div class="concepto">
+      <strong>¿Qué es un emprendimiento?</strong><br/>
+      Es cuando una persona ve una oportunidad, crea un producto o servicio que resuelve una necesidad, y lo vende para generar dinero. El emprendedor invierte creatividad, tiempo y esfuerzo.
+    </div>
+    <div class="ej">Nico vio que en el recreo del Nico Buenaventura todos tenían calor y sed, pero solo había agua y gaseosa. Pensó: "¿Y si vendo algo frío, artesanal y diferente?" → Esa fue su oportunidad.</div>
+    <ul>
+      <li>✅ Construirán una marca con identidad visual propia</li>
+      <li>✅ Usarán herramientas de IA <strong>100% gratuitas</strong></li>
+      <li>✅ Aprenderán contabilidad básica real</li>
+      <li>✅ Crearán contenido para redes sociales profesional</li>
+      <li>✅ Venderán en la última semana de mayo</li>
+    </ul>
+    <div class="tip-box">💡 <span>Cada actividad completada les da XP (puntos de experiencia). A más XP, más alto el nivel. ¡Compitan con los otros grupos!</span></div>
+  </div>
+
+  <div class="paso act">
+    <div class="paso-n">2</div>
+    <h3>🥑 El producto de ejemplo</h3>
+    <p>El producto base del AVA es la <strong>Awa-K-Te Flow</strong>. Úsenlo de inspiración, pero en cada pestaña van a escribir el nombre de SU propio producto.</p>
+    <div class="concepto">
+      <strong>¿Qué hace especial a Awa-K-Te Flow?</strong><br/>
+      • Malteada de aguacate cremosa + toque de maracuyá ácido<br/>
+      • Presentación tropical llamativa (vaso transparente con decoración)<br/>
+      • Nombre pegajoso que mezcla lo caribeño con lo juvenil<br/>
+      • <strong>Nadie más lo vende en el Nico Buenaventura</strong> → eso es el DIFERENCIAL
+    </div>
+    <div class="alerta">Cuando vean campos con fondo azul claro, es el ejemplo. ¡Cámbialo por tu propio producto!</div>
+  </div>
+
+  <!-- CRONOGRAMA -->
+  <div class="card">
+    <div class="ct">📅 Cronograma hasta las ventas</div>
+    <div class="tl">
+      <div class="tl-i"><div class="tl-d done"></div><div class="tl-b"><div class="tl-f">Semana 1</div><div class="tl-t">💡 Ideación del producto</div><div class="tl-ds">Nombre, diferencial, ingredientes, propuesta de valor</div></div></div>
+      <div class="tl-i"><div class="tl-d now"></div><div class="tl-b"><div class="tl-f">Semana 2</div><div class="tl-t">🏷️ Marca e identidad visual</div><div class="tl-ds">Logo, slogan, colores, historia de marca</div></div></div>
+      <div class="tl-i"><div class="tl-d"></div><div class="tl-b"><div class="tl-f">Semana 3</div><div class="tl-t">📄 Empresa y etiqueta</div><div class="tl-ds">Minuta SAS, etiqueta del producto, empaque</div></div></div>
+      <div class="tl-i"><div class="tl-d"></div><div class="tl-b"><div class="tl-f">Semana 4</div><div class="tl-t">💰 Costos y marketing</div><div class="tl-ds">Calculadora, flyer, guiones TikTok</div></div></div>
+      <div class="tl-i"><div class="tl-d"></div><div class="tl-b"><div class="tl-f">Semana 5</div><div class="tl-t">📲 Redes y avatar</div><div class="tl-ds">Instagram, TikTok, avatar personal, story</div></div></div>
+      <div class="tl-i"><div class="tl-d fire"></div><div class="tl-b" style="border-left:3px solid var(--rj);"><div class="tl-f">🔥 Última semana de mayo</div><div class="tl-t" style="color:var(--rj)">¡DÍA DE VENTAS EN LOS DESCANSOS!</div><div class="tl-ds">Puesta en marcha real del negocio. ¡A vender!</div></div></div>
+    </div>
+  </div>
+
+  <!-- TRIVIA -->
+  <div class="card">
+    <div class="ct">🧠 Trivia de calentamiento</div>
+    <p style="font-size:12px;color:var(--gs3);margin-bottom:8px;">Responde y gana XP. Cada correcta = +15 XP ⚡</p>
+    <div class="tv-s">⚡ <span id="t-sc">0</span></div>
+    <div class="tv-q" id="t-q">Cargando...</div>
+    <div class="tv-os" id="t-os"></div>
+    <div class="tv-fb" id="t-fb"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-am btn-full" onclick="goTab(1);addXP(50,'¡Arrancaste el proyecto! +50 XP 🚀')">🚀 ¡Empezar Fase 1! +50 XP</button>
+  </div>
+</div>
+
+<!-- ===== TAB 1: PRODUCTO ===== -->
+<div class="sec" id="s1">
+  <div id="nico-prod"></div>
+
+  <div class="paso act">
+    <div class="paso-n">1</div>
+    <h3>💡 ¿Qué es un producto con diferencial?</h3>
+    <p>Un producto con diferencial no es simplemente "bueno" — es <strong>único</strong>. Tiene algo que nadie más ofrece en ese lugar y momento.</p>
+    <div class="concepto">
+      <strong>Diferencial:</strong> La característica especial que hace que TU producto sea mejor o distinto a la competencia. Puede ser sabor, presentación, nombre, experiencia o precio.<br/><br/>
+      <strong>Propuesta de valor:</strong> La promesa que le haces al cliente. Responde: "¿Por qué me deberías comprar a mí y no a otro?"<br/><br/>
+      <strong>Público objetivo:</strong> El grupo específico de personas a quienes les vendes. No es "todo el mundo".
+    </div>
+    <div class="ej">Diferencial de Awa-K-Te Flow: malteada de aguacate cremosa con maracuyá, en vaso transparente decorado, con nombre que hace referencia al aguacate de forma juvenil. Nadie más la vende en el colegio.</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">📋 Ficha del producto</div>
+    <div class="alerta">✏️ El ejemplo es Awa-K-Te Flow. ¡Escribe aquí el nombre de TU producto!</div>
+    <div class="ig">
+      <label>Nombre del producto</label>
+      <input type="text" id="p-nm" value="Awa-K-Te Flow" placeholder="Ejemplo: Awa-K-Te Flow → Escribe aquí tu nombre"/>
+      <div class="placeholder-hint">📌 Ejemplo: Awa-K-Te Flow · Escribe el nombre de TU producto</div>
+    </div>
+    <div class="ig">
+      <label>Diferencial — ¿qué lo hace único?</label>
+      <input type="text" id="p-dif" value="Malteada de aguacate con maracuyá, presentación tropical en vaso transparente" placeholder="Ej: Es la única malteada de aguacate del colegio"/>
+      <div class="hint">El diferencial debe ser algo que nadie más tenga o haga igual en el colegio.</div>
+    </div>
+    <div class="ig">
+      <label>Ingredientes principales</label>
+      <textarea id="p-ing" placeholder="Lista los ingredientes separados por coma">Aguacate maduro, leche fría, azúcar, maracuyá, hielo, leche condensada, decoración de frutas tropicales</textarea>
+    </div>
+    <div class="ig">
+      <label>Público objetivo</label>
+      <input type="text" id="p-pub" value="Estudiantes de 12 a 17 años del IED Nicolás Buenaventura con calor en el recreo"/>
+      <div class="hint">¿A quién específicamente le vas a vender? Edad, lugar, situación.</div>
+    </div>
+    <div class="ig">
+      <label>Propuesta de valor</label>
+      <textarea id="p-val" placeholder="¿Qué le ofreces al cliente?">Malteada artesanal tropical, refrescante y única en el colegio. Sabor caribeño premium al alcance del bolsillo estudiantil.</textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-az" onclick="addXP(80,'¡Ficha del producto lista! Ya tienes tu primera herramienta.');markTab(1)">✅ Guardar ficha +80 XP</button>
+      <button class="btn btn-am" onclick="dlFicha()">⬇️ Descargar ficha</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">👥 Roles del equipo en ventas</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="concepto" style="margin:0;"><strong>👔 Gerente</strong><br/><span style="font-size:11px;">Toma decisiones, coordina el grupo</span></div>
+      <div class="concepto" style="margin:0;"><strong>👨‍🍳 Producción (×2)</strong><br/><span style="font-size:11px;">Prepara el producto con calidad</span></div>
+      <div class="concepto" style="margin:0;"><strong>💰 Cajero/a</strong><br/><span style="font-size:11px;">Cobra y registra cada venta</span></div>
+      <div class="concepto" style="margin:0;"><strong>📣 Promotor/a</strong><br/><span style="font-size:11px;">Atrae clientes, maneja redes</span></div>
+    </div>
+    <div class="tip-box" style="margin-top:10px;">💡 <span>Estrategias de lanzamiento: "El primero paga la mitad" · Lista VIP WhatsApp (pide antes del descanso) · Sello en la mano: 5 malteadas = 1 gratis · Combo amigos: 3 por precio especial</span></div>
+  </div>
+</div>
+
+<!-- ===== TAB 2: MARCA ===== -->
+<div class="sec" id="s2">
+  <div id="nico-marca"></div>
+
+  <div class="paso act">
+    <div class="paso-n">1</div>
+    <h3>🏷️ ¿Qué es una marca?</h3>
+    <p>Una marca es mucho más que un nombre bonito. Es la <strong>personalidad</strong> de tu negocio — cómo se ve, cómo suena y cómo hace sentir a los clientes.</p>
+    <div class="concepto">
+      <strong>Elementos de una marca profesional:</strong><br/>
+      • <strong>Nombre:</strong> Corto, memorable, fácil de pronunciar<br/>
+      • <strong>Slogan:</strong> Frase de máximo 7 palabras que vende sola<br/>
+      • <strong>Colores:</strong> Verde = frescura/salud · Azul = confianza · Amarillo = energía<br/>
+      • <strong>Historia:</strong> El "por qué" detrás de la marca. Conecta emocionalmente.<br/>
+      • <strong>Personalidad:</strong> Si tu marca fuera una persona, ¿cómo sería?
+    </div>
+    <div class="ej">Nike no dice "zapatos de calidad". Dice "Just Do It". Apple no dice "computadores". Dice "Think Different". Un buen slogan lo dice todo sin decir nada técnico.</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🏷️ Constructor de marca</div>
+    <div class="alerta">✏️ El ejemplo es Awa-K-Te Flow. ¡Personaliza cada campo con TU marca!</div>
+    <div class="ig">
+      <label>Nombre de marca</label>
+      <input type="text" id="m-nm" value="Awa-K-Te Flow" oninput="updPreview()" placeholder="Ejemplo: Awa-K-Te Flow → Escribe tu nombre de marca"/>
+      <div class="placeholder-hint">📌 Ejemplo: Awa-K-Te Flow · ¡El tuyo debe ser diferente!</div>
+    </div>
+    <div class="ig">
+      <label>Slogan (máximo 7 palabras)</label>
+      <input type="text" id="m-sl" value="La revolución del oro verde 🌿" oninput="updPreview()"/>
+      <div class="hint">Debe emocionar, rimar o sorprender. Prueba al menos 3 opciones antes de elegir.</div>
+    </div>
+    <div class="ig">
+      <label>Personalidad de marca (3 adjetivos)</label>
+      <input type="text" id="m-per" value="Tropical, audaz, juvenil"/>
+    </div>
+    <div class="ig">
+      <label>Historia de marca (2-3 líneas)</label>
+      <textarea id="m-his">Nació en los pasillos del Nico Buenaventura con una misión: demostrar que los jóvenes de Santa Marta pueden crear algo único. Awa-K-Te Flow es sabor caribeño hecho con manos estudiantiles.</textarea>
+    </div>
+    <div class="ig">
+      <label>Color principal — haz clic para cambiar</label>
+      <div class="cp-row" id="marca-cp">
+        <div class="cs sel" style="background:#003B8E" data-c="#003B8E" onclick="pickMC(this)"></div>
+        <div class="cs" style="background:#16A34A" data-c="#16A34A" onclick="pickMC(this)"></div>
+        <div class="cs" style="background:#EA580C" data-c="#EA580C" onclick="pickMC(this)"></div>
+        <div class="cs" style="background:#8B5CF6" data-c="#8B5CF6" onclick="pickMC(this)"></div>
+        <div class="cs" style="background:#DC2626" data-c="#DC2626" onclick="pickMC(this)"></div>
+        <div class="cs" style="background:#0EA5E9" data-c="#0EA5E9" onclick="pickMC(this)"></div>
+        <div class="cs" style="background:#F59E0B" data-c="#F59E0B" onclick="pickMC(this)"></div>
+        <div class="cs" style="background:#EC4899" data-c="#EC4899" onclick="pickMC(this)"></div>
+        <input type="color" class="ci" id="mc-cust" value="#003B8E" oninput="applyMC(this.value)" title="Color personalizado"/>
+      </div>
+    </div>
+    <div id="marca-prev" style="border-left:6px solid #003B8E;background:#f0f4ff;border-radius:var(--rs);padding:14px;margin:10px 0;transition:all .3s;">
+      <div id="pv-nm" style="font-family:'Fredoka One',cursive;font-size:26px;color:#003B8E;transition:color .3s;">Awa-K-Te Flow</div>
+      <div id="pv-sl" style="font-style:italic;color:var(--gs3);font-size:13px;margin-top:2px;">La revolución del oro verde 🌿</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-az" onclick="addXP(100,'¡Marca construida! Ya tienen identidad propia.');markTab(2)">✅ Guardar marca +100 XP</button>
+      <button class="btn btn-am" onclick="dlMarca()">⬇️ Descargar ficha de marca</button>
+    </div>
+  </div>
+
+  <!-- PROMPTS LOGO EN ESPAÑOL -->
+  <div class="card">
+    <div class="ct">🎨 Prompts para generar tu LOGO con IA gratis</div>
+    <p style="font-size:12px;color:var(--gs3);margin-bottom:10px;">Todos los prompts están en <strong>español</strong>. Los campos en <span style="background:var(--am);color:var(--azul);padding:1px 6px;border-radius:4px;font-weight:900;">amarillo</span> son los que DEBES cambiar. Si no cambias nada, todos los grupos llegarán con el mismo logo. ¡Personaliza!</p>
+
+    <div class="pw">
+      <div class="herr h-ide">🟣 Ideogram.ai — sin registro, gratis</div>
+      <h4>Logo moderno tropical</h4>
+      <div class="pbox" onclick="copyP(this)">
+        Logo para marca estudiantil llamada "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", producto malteada de aguacate tropical, estilo caribeño colombiano fresco y juvenil, colores <span class="ped" contenteditable="true">verde intenso y azul marino</span>, diseño plano minimalista, tipografía en negrita, fondo blanco, sin texto adicional al nombre de la marca, estilo vector limpio
+      </div>
+      <div class="cambia-nota">Cambia: nombre de tu marca · tus colores (ej: "rojo y dorado") · estilo (ej: "retro", "cartoon", "minimalista")</div>
+      <div class="btn-row" style="margin-top:6px;">
+        <button class="btn btn-sm" style="background:#7c3aed;color:#fff;border:none;cursor:pointer;" onclick="cpStatic(0)">📋 Copiar +20 XP</button>
+        <a href="https://ideogram.ai" target="_blank" class="btn btn-sm btn-gs">🔗 Abrir Ideogram</a>
+      </div>
+    </div>
+
+    <div class="pw">
+      <div class="herr h-ff">🔵 Adobe Firefly — gratis con correo</div>
+      <h4>Logo retro costeño años 90</h4>
+      <div class="pbox" onclick="copyP(this)">
+        Logo retro vintage para marca "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", estilo años 90 caribeño colombiano, con acento de palmera tropical, paleta de colores <span class="ped" contenteditable="true">verde y amarillo dorado</span>, tipografía manuscrita estilo artesanal, forma de <span class="ped" contenteditable="true">escudo circular</span>, fondo blanco, identidad de marca de alimentos artesanales
+      </div>
+      <div class="cambia-nota">Cambia: nombre · colores · forma (circular / rectangular / hexagonal) · si no cambias nada, tu logo será igual al de otro grupo</div>
+      <div class="btn-row" style="margin-top:6px;">
+        <button class="btn btn-sm" style="background:#0057ff;color:#fff;border:none;cursor:pointer;" onclick="cpStatic(1)">📋 Copiar +20 XP</button>
+        <a href="https://firefly.adobe.com" target="_blank" class="btn btn-sm btn-gs">🔗 Abrir Firefly</a>
+      </div>
+    </div>
+
+    <div class="pw">
+      <div class="herr h-can">🟢 Canva IA (Magic Media) — gratis</div>
+      <h4>Logo cartoon juvenil divertido</h4>
+      <div class="pbox" onclick="copyP(this)">
+        Logo caricatura divertido para marca estudiantil "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", personaje <span class="ped" contenteditable="true">aguacate animado sosteniendo un vaso de malteada</span>, colores <span class="ped" contenteditable="true">turquesa y verde lima</span>, tipografía redondeada juguetona, estilo sticker, fondo blanco, audiencia adolescente colombiana, expresivo y enérgico
+      </div>
+      <div class="cambia-nota">Cambia: nombre · personaje (ej: "ola de mar", "estrella", "tigre") · colores · si usas los mismos colores que otro grupo, su logo será casi igual</div>
+      <div class="btn-row" style="margin-top:6px;">
+        <button class="btn btn-sm" style="background:#00c4b4;color:#fff;border:none;cursor:pointer;" onclick="cpStatic(2)">📋 Copiar +20 XP</button>
+        <a href="https://canva.com" target="_blank" class="btn btn-sm btn-gs">🔗 Abrir Canva</a>
+      </div>
+    </div>
+
+    <div class="pw">
+      <div class="herr h-ms">💙 Microsoft Designer — gratis con Outlook</div>
+      <h4>Logo minimalista moderno</h4>
+      <div class="pbox" onclick="copyP(this)">
+        Logo minimalista para startup estudiantil "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", silueta de aguacate integrada en la letra <span class="ped" contenteditable="true">A</span>, esquema de colores <span class="ped" contenteditable="true">azul oscuro y dorado</span>, fuente sans-serif moderna, diseño limpio y profesional, apto para empaque de producto alimenticio
+      </div>
+      <div class="cambia-nota">Cambia: nombre · letra inicial del nombre · colores · estilo tipográfico</div>
+      <div class="btn-row" style="margin-top:6px;">
+        <button class="btn btn-sm" style="background:#0078d4;color:#fff;border:none;cursor:pointer;" onclick="cpStatic(3)">📋 Copiar +20 XP</button>
+        <a href="https://designer.microsoft.com" target="_blank" class="btn btn-sm btn-gs">🔗 Abrir Designer</a>
+      </div>
+    </div>
+
+    <!-- PROMPT IMAGEN FOTORREALISTA tipo Awa-K-Te -->
+    <div class="pw" style="border-left-color:#16A34A;">
+      <div class="herr" style="background:#16A34A;color:#fff;">📸 Imagen fotorrealista del producto — IMPACTA en redes</div>
+      <h4>Imagen tipo "Awa-K-Te Flow" para redes y flyers</h4>
+      <p style="font-size:11px;color:var(--gs3);margin-bottom:8px;">Esta es la imagen que ENAMORA a los clientes antes de probar el producto. Úsala para flyers, Instagram y TikTok.</p>
+      <div class="pbox" onclick="copyP(this)">
+        Fotografía publicitaria profesional de malteada de <span class="ped" contenteditable="true">aguacate y maracuyá</span>, vaso transparente alto con bebida verde cremosa, decorado con <span class="ped" contenteditable="true">rodajas de aguacate y frutos tropicales</span>, gotas de condensación en el vaso, fondo de <span class="ped" contenteditable="true">follaje tropical verde vibrante con flores exóticas</span>, iluminación dramática de estudio, fotografía de alimentos de alta gama, hiperrrealista, colores saturados y vibrantes, estilo editorial de revista gastronómica colombiana
+      </div>
+      <div class="cambia-nota">Cambia: tipo de bebida · decoración encima · fondo (ej: "playa de Santa Marta", "arena y conchas", "madera rústica") · colores del fondo · ¡cada grupo debe tener su propia ambientación!</div>
+      <div class="btn-row" style="margin-top:6px;">
+        <button class="btn btn-sm" style="background:#16A34A;color:#fff;border:none;cursor:pointer;" onclick="cpStatic(4)">📋 Copiar +25 XP</button>
+        <a href="https://ideogram.ai" target="_blank" class="btn btn-sm btn-gs">🔗 Ideogram</a>
+        <a href="https://firefly.adobe.com" target="_blank" class="btn btn-sm btn-gs">🔗 Firefly</a>
+      </div>
+    </div>
+
+    <div class="tip-box">💡 <span>Si el primer resultado no les gusta, cambien UNA palabra del prompt y vuelvan a generar. Ideogram da 25 créditos gratis por día. ¡Experimenten hasta que quede tremendo!</span></div>
+  </div>
+</div>
+<!-- ===== TAB 3: EMPRESA ===== -->
+<div class="sec" id="s3">
+  <div id="nico-emp"></div>
+  <div class="paso act"><div class="paso-n">1</div><h3>🏢 ¿Qué es la Cámara de Comercio?</h3>
+    <p>En Colombia, toda empresa debe registrarse en la Cámara de Comercio. Es como el "acta de nacimiento" del negocio.</p>
+    <div class="concepto"><strong>¿Para qué sirve?</strong><br/>• Para que el negocio sea reconocido legalmente<br/>• Para poder emitir facturas con confianza<br/>• Para acceder a créditos y apoyos del gobierno<br/>• Para proteger el nombre de tu marca</div>
+    <div class="concepto"><strong>¿Qué es una SAS?</strong><br/>La <strong>Sociedad por Acciones Simplificada</strong> es el tipo de empresa más fácil de crear en Colombia. La pueden fundar incluso una sola persona y los socios no responden con sus bienes personales si la empresa tiene deudas.</div>
+    <div class="concepto"><strong>Código CIIU de su empresa:</strong> <strong>5611</strong> — Expendio a la mesa de comidas preparadas (restaurantes, juguerías, heladerías, etc.)</div>
+  </div>
+  <div class="card">
+    <div class="ct">📄 Datos para la minuta</div>
+    <div class="alerta">✏️ El ejemplo es de Awa-K-Te Flow. ¡Cambien todos los campos con los datos de SU empresa!</div>
+    <div class="ig"><label>Nombre de la empresa</label><input type="text" id="mn-e" value="Awa-K-Te Flow S.A.S." placeholder="Ejemplo: Awa-K-Te Flow S.A.S. → Escribe el nombre de tu empresa"/><div class="placeholder-hint">📌 Ejemplo: Awa-K-Te Flow S.A.S.</div></div>
+    <div class="ig"><label>Socios fundadores (nombres completos, separados por coma)</label><textarea id="mn-s" style="min-height:55px">Laura García, Andrés Martínez, Valentina López, Carlos Díaz, Mariana Pérez</textarea></div>
+    <div class="ig"><label>Objeto social (¿a qué se dedica la empresa?)</label><input type="text" id="mn-o" value="Producción y venta de malteadas artesanales de aguacate con frutos tropicales"/></div>
+    <div class="ig"><label>Capital inicial aportado (en pesos colombianos)</label><input type="number" id="mn-c" value="50000"/><div class="hint">El dinero que cada socio aporta para arrancar. Puede ser muy poco — lo importante es el compromiso.</div></div>
+    <div class="ig"><label>Representante legal (nombre del Gerente)</label><input type="text" id="mn-r" value="Laura García"/></div>
+    <div class="ig"><label>Ciudad y fecha</label><input type="text" id="mn-f" value="Santa Marta, mayo de 2025"/></div>
+    <div class="btn-row">
+      <button class="btn btn-az" onclick="genMinuta()">📝 Generar minuta</button>
+      <button class="btn btn-am" onclick="dlMinuta()">⬇️ Imprimir / Descargar</button>
+    </div>
+  </div>
+  <div class="card" id="mn-card" style="display:none">
+    <div class="ct">📄 Minuta generada</div>
+    <div class="mn-doc" id="mn-html"></div>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-vd btn-full" onclick="addXP(120,'¡Empresa constituida! Ya son empresarios oficiales 🎉');markTab(3)">✅ Empresa lista +120 XP</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">👔 Roles de la empresa</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="concepto" style="margin:0;"><strong>👔 Gerente General</strong><br/><span style="font-size:11px;">Toma decisiones y representa la empresa</span></div>
+      <div class="concepto" style="margin:0;"><strong>👨‍🍳 Jefe de Producción</strong><br/><span style="font-size:11px;">Asegura la calidad del producto</span></div>
+      <div class="concepto" style="margin:0;"><strong>📊 Contador/a</strong><br/><span style="font-size:11px;">Registra ventas y gastos diariamente</span></div>
+      <div class="concepto" style="margin:0;"><strong>📱 Director de Marketing</strong><br/><span style="font-size:11px;">Redes, diseño y publicidad digital</span></div>
+      <div class="concepto" style="margin:0;"><strong>🛒 Vendedor/a</strong><br/><span style="font-size:11px;">Atiende clientes en descansos</span></div>
+      <div class="concepto" style="margin:0;"><strong>📦 Logística</strong><br/><span style="font-size:11px;">Consigue ingredientes y empaques</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 4: ETIQUETA ===== -->
+<div class="sec" id="s4">
+  <div id="nico-et"></div>
+  <div class="paso act"><div class="paso-n">1</div><h3>🏷️ ¿Qué debe tener una etiqueta?</h3>
+    <p>Según el INVIMA, los productos alimenticios deben tener información mínima en su etiqueta.</p>
+    <div class="concepto"><strong>Elementos obligatorios:</strong><br/>• <strong>Nombre del producto</strong> (bien visible)<br/>• <strong>Ingredientes</strong> en orden de mayor a menor cantidad<br/>• <strong>Peso o volumen neto</strong> (ej: 250 ml)<br/>• <strong>Elaborado por:</strong> nombre del productor<br/>• <strong>Advertencias</strong> (ej: consérvese refrigerado)<br/>• <strong>Fecha de elaboración</strong></div>
+  </div>
+  <div class="card">
+    <div class="ct">🏷️ Diseña tu etiqueta en vivo</div>
+    <div class="alerta">✏️ El ejemplo es Awa-K-Te Flow. ¡Personaliza con TU producto!</div>
+    <div class="ig"><label>Nombre del producto</label><input type="text" id="et-n" value="Awa-K-Te Flow" oninput="updEt()" placeholder="Ejemplo: Awa-K-Te Flow → Tu nombre aquí"/><div class="placeholder-hint">📌 Ejemplo: Awa-K-Te Flow</div></div>
+    <div class="ig"><label>Slogan</label><input type="text" id="et-s" value="La revolución del oro verde 🌿" oninput="updEt()"/></div>
+    <div class="ig"><label>Ingredientes para etiqueta</label><input type="text" id="et-i" value="Aguacate, leche, maracuyá, azúcar, hielo" oninput="updEt()"/></div>
+    <div class="ig"><label>Peso o volumen neto</label><input type="text" id="et-v" value="300 ml" oninput="updEt()"/></div>
+    <div class="ig"><label>Elaborado por</label><input type="text" id="et-f" value="Awa-K-Te Flow S.A.S. · IED Nicolás Buenaventura" oninput="updEt()"/></div>
+    <div class="ig"><label>Color de la etiqueta</label>
+      <div class="cp-row" id="et-cp">
+        <div class="cs sel" style="background:#003B8E" data-c="#003B8E" onclick="pickEC(this)"></div>
+        <div class="cs" style="background:#16A34A" data-c="#16A34A" onclick="pickEC(this)"></div>
+        <div class="cs" style="background:#EA580C" data-c="#EA580C" onclick="pickEC(this)"></div>
+        <div class="cs" style="background:#8B5CF6" data-c="#8B5CF6" onclick="pickEC(this)"></div>
+        <div class="cs" style="background:#FFD700" data-c="#FFD700" onclick="pickEC(this)"></div>
+        <div class="cs" style="background:#0EA5E9" data-c="#0EA5E9" onclick="pickEC(this)"></div>
+        <input type="color" class="ci" value="#003B8E" oninput="applyEC(this.value)"/>
+      </div>
+    </div>
+    <div class="et-wrap"><div class="et-el" id="et-el"><div class="et-ico">🥑</div><div class="et-nm" id="etn">Awa-K-Te Flow</div><div class="et-sl" id="ets">La revolución del oro verde 🌿</div><div class="et-dv" id="etd"></div><div class="et-in"><strong>Ingredientes:</strong><br/><span id="eti">Aguacate, leche, maracuyá, azúcar, hielo</span></div><div class="et-ft"><span id="etv">300 ml</span> · Consérvese refrigerado<br/><span id="etf">Awa-K-Te Flow S.A.S. · IED Nicolás Buenaventura</span></div></div></div>
+    <div class="btn-row">
+      <button class="btn btn-vd" onclick="addXP(90,'¡Etiqueta diseñada! Ahora el producto tiene cara profesional.');markTab(4)">✅ Guardar +90 XP</button>
+      <button class="btn btn-am" onclick="dlEtiqueta()">⬇️ Imprimir etiqueta</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">🎨 Prompts para etiqueta con IA (en español)</div>
+    <div class="pw">
+      <div class="herr h-can">🟢 Canva IA — gratis</div>
+      <h4>Etiqueta para vaso plástico</h4>
+      <div class="pbox" onclick="copyP(this)">Etiqueta de producto para vaso de 300 ml, marca "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", malteada de aguacate tropical, colores <span class="ped" contenteditable="true">verde intenso y azul marino</span>, diseño limpio y moderno, nombre de marca en negrita grande en la parte superior, lista de ingredientes en la parte inferior, formato rectángulo 6cm x 15cm, estilo etiqueta de alimentos</div>
+      <div class="cambia-nota">Cambia: nombre · colores · tamaño del vaso · estilo (ej: "artesanal", "moderno", "tropical")</div>
+      <button class="btn btn-sm" style="background:#00c4b4;color:#fff;margin-top:8px;border:none;cursor:pointer;" onclick="cpStatic(5)">📋 Copiar +20 XP</button>
+    </div>
+    <div class="pw">
+      <div class="herr h-ide">🟣 Ideogram.ai — gratis</div>
+      <h4>Etiqueta artesanal papel kraft</h4>
+      <div class="pbox" onclick="copyP(this)">Etiqueta artesanal en papel kraft para marca "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", ilustración dibujada a mano de <span class="ped" contenteditable="true">aguacate y frutas tropicales</span>, tonos <span class="ped" contenteditable="true">verdes terrosos y naturales</span>, estilo rústico, tipografía manuscrita, texto "Hecho con amor en Santa Marta", estética artesanal colombiana</div>
+      <div class="cambia-nota">Cambia: nombre · frutas de la ilustración · tonos de color · ciudad o barrio</div>
+      <button class="btn btn-sm" style="background:#7c3aed;color:#fff;margin-top:8px;border:none;cursor:pointer;" onclick="cpStatic(6)">📋 Copiar +20 XP</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 5: COSTOS ===== -->
+<div class="sec" id="s5">
+  <div id="nico-cos"></div>
+  <div class="paso act"><div class="paso-n">1</div><h3>💰 Contabilidad básica: lo esencial</h3>
+    <div class="concepto"><strong>Costo de producción:</strong> Todo lo que gastas para hacer UNA unidad (ingredientes + empaque).<br/><br/><strong>Precio de venta:</strong> Lo que el cliente paga. Siempre mayor al costo.<br/><br/><strong>Ganancia (margen):</strong> Precio de venta MENOS costo. Eso es lo que ganan.<br/><br/><strong>Punto de equilibrio:</strong> Las unidades mínimas que deben vender para recuperar lo invertido.</div>
+    <div class="ej">Costo: $2.200 por malteada · Precio: $3.500 · Ganancia: $1.300 por unidad<br/>Si gastaron $13.000 en total → deben vender al menos 10 malteadas para no perder dinero.</div>
+  </div>
+  <div class="card">
+    <div class="ct">📊 Calculadora de costos</div>
+    <div class="alerta">✏️ Los valores son del ejemplo Awa-K-Te Flow. ¡Escribe los costos REALES de tu producto!</div>
+    <table class="tbl">
+      <thead><tr><th>Ingrediente / Material</th><th>Costo x unidad ($)</th></tr></thead>
+      <tbody id="cos-body">
+        <tr><td>Aguacate (½ unidad)</td><td><input type="number" min="0" value="900" oninput="calcC()"/></td></tr>
+        <tr><td>Leche (250 ml)</td><td><input type="number" min="0" value="450" oninput="calcC()"/></td></tr>
+        <tr><td>Azúcar</td><td><input type="number" min="0" value="100" oninput="calcC()"/></td></tr>
+        <tr><td>Maracuyá</td><td><input type="number" min="0" value="200" oninput="calcC()"/></td></tr>
+        <tr><td>Hielo</td><td><input type="number" min="0" value="50" oninput="calcC()"/></td></tr>
+        <tr><td>Vaso + tapa + pitillo</td><td><input type="number" min="0" value="350" oninput="calcC()"/></td></tr>
+        <tr><td>Etiqueta impresa</td><td><input type="number" min="0" value="150" oninput="calcC()"/></td></tr>
+      </tbody>
+      <tfoot>
+        <tr class="ttl"><td>💰 Costo total por unidad</td><td id="c-tot">$2.200</td></tr>
+        <tr class="ttl"><td>🏷️ Precio sugerido (+60% ganancia)</td><td id="c-prec">$3.520</td></tr>
+        <tr class="ttl"><td>📈 Ganancia por unidad</td><td id="c-gan">$1.320</td></tr>
+      </tfoot>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">
+      <div class="cr-box"><div class="cr-lbl">Costo por unidad</div><div class="cr-num" id="r-cos">$2.200</div></div>
+      <div class="cr-box"><div class="cr-lbl">Ganancia por unidad</div><div class="cr-num" id="r-gan" style="color:var(--vd)">$1.320</div></div>
+    </div>
+    <div class="paso act" style="margin:0 0 12px;">
+      <div class="paso-n">2</div><h3>📐 Punto de equilibrio</h3>
+      <div class="ig" style="margin-bottom:8px;"><label>Gastos fijos del proyecto (transporte, gas, extras)</label><input type="number" id="gf" value="10000" oninput="calcEq()"/></div>
+      <div style="background:var(--azulc);border-radius:var(--rs);padding:12px;font-size:14px;font-weight:900;color:var(--azul);">Para no perder dinero deben vender al menos <span id="eq-u" style="font-family:'Fredoka One',cursive;font-size:22px;">8</span> unidades 📊</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">📒 Registro diario de ventas</div>
+    <p style="font-size:12px;color:var(--gs3);margin-bottom:10px;">El/la Contador/a llena esto cada día de ventas:</p>
+    <table class="tbl" style="font-size:12px;">
+      <thead><tr><th>Día</th><th>Unidades</th><th>Ingresos</th><th>Gastos</th><th>Ganancia</th></tr></thead>
+      <tbody id="reg-b">
+        <tr><td>Lunes</td><td><input type="number" value="0" min="0" style="width:52px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR(this)"/></td><td class="ri">$0</td><td><input type="number" value="0" min="0" style="width:58px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR2()"/></td><td class="rg">$0</td></tr>
+        <tr><td>Martes</td><td><input type="number" value="0" min="0" style="width:52px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR(this)"/></td><td class="ri">$0</td><td><input type="number" value="0" min="0" style="width:58px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR2()"/></td><td class="rg">$0</td></tr>
+        <tr><td>Miércoles</td><td><input type="number" value="0" min="0" style="width:52px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR(this)"/></td><td class="ri">$0</td><td><input type="number" value="0" min="0" style="width:58px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR2()"/></td><td class="rg">$0</td></tr>
+        <tr><td>Jueves</td><td><input type="number" value="0" min="0" style="width:52px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR(this)"/></td><td class="ri">$0</td><td><input type="number" value="0" min="0" style="width:58px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR2()"/></td><td class="rg">$0</td></tr>
+        <tr><td>Viernes</td><td><input type="number" value="0" min="0" style="width:52px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR(this)"/></td><td class="ri">$0</td><td><input type="number" value="0" min="0" style="width:58px;padding:4px;border:1px solid var(--gs2);border-radius:5px;" oninput="calcR2()"/></td><td class="rg">$0</td></tr>
+        <tr class="ttl"><td colspan="2"><strong>TOTALES</strong></td><td id="t-ri">$0</td><td id="t-rg2">$0</td><td id="t-rg">$0</td></tr>
+      </tbody>
+    </table>
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn btn-vd" onclick="addXP(100,'¡Contabilidad domada! Ya son contadores.');markTab(5)">✅ Guardar costos +100 XP</button>
+      <button class="btn btn-am" onclick="dlCostos()">⬇️ Descargar tabla</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 6: MARKETING ===== -->
+<div class="sec" id="s6">
+  <div id="nico-mkt"></div>
+  <div class="paso act"><div class="paso-n">1</div><h3>📱 ¿Qué es el marketing digital?</h3>
+    <p>Es la forma de promocionar tu producto usando internet y redes sociales. El marketing digital bien hecho es gratuito, llega a miles de personas y funciona 24/7 mientras ustedes duermen.</p>
+    <div class="concepto"><strong>Regla de oro del contenido:</strong><br/>• <strong>Hook:</strong> Los primeros 3 segundos deben detener el scroll del usuario<br/>• <strong>Contenido:</strong> Muestra el producto de forma atractiva y auténtica<br/>• <strong>CTA:</strong> Llama a la acción ("Búscanos en el descanso", "Escríbenos")<br/>• <strong>Constancia:</strong> Publicar mínimo 3 veces por semana</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🛠️ Herramientas IA gratuitas</div>
+    <a class="ia-link" href="https://ideogram.ai" target="_blank"><div class="ia-icon" style="background:#f3e8ff;">🟣</div><div><div class="ia-n">Ideogram.ai</div><div class="ia-d">Logos, flyers e imágenes con texto. Sin registro.</div></div><span class="g-tag">GRATIS</span></a>
+    <a class="ia-link" href="https://canva.com" target="_blank"><div class="ia-icon" style="background:#e0fdf4;">🟢</div><div><div class="ia-n">Canva IA</div><div class="ia-d">Flyers, stories, posts. Magic Media y Magic Write.</div></div><span class="g-tag">GRATIS</span></a>
+    <a class="ia-link" href="https://www.capcut.com" target="_blank"><div class="ia-icon" style="background:#fff0f0;">🎬</div><div><div class="ia-n">CapCut IA</div><div class="ia-d">Edita videos, subtítulos automáticos, efectos IA.</div></div><span class="g-tag">GRATIS</span></a>
+    <a class="ia-link" href="https://suno.com" target="_blank"><div class="ia-icon" style="background:#fef3c7;">🎵</div><div><div class="ia-n">Suno IA</div><div class="ia-d">Genera música y jingles para sus videos.</div></div><span class="g-tag">GRATIS</span></a>
+    <a class="ia-link" href="https://www.remove.bg" target="_blank"><div class="ia-icon" style="background:#f0f9ff;">✂️</div><div><div class="ia-n">Remove.bg</div><div class="ia-d">Elimina fondo de fotos del producto en 2 segundos.</div></div><span class="g-tag">GRATIS</span></a>
+  </div>
+
+  <!-- CARACTERÍSTICAS DE VIDEOS Y FLYERS -->
+  <div class="card">
+    <div class="ct">📐 Características técnicas por red social</div>
+    <table class="tbl">
+      <thead><tr><th>Red</th><th>Formato</th><th>Medidas</th><th>Duración</th><th>Tip clave</th></tr></thead>
+      <tbody>
+        <tr><td><strong>📸 Instagram Post</strong></td><td>Cuadrado</td><td>1080×1080 px</td><td>—</td><td>Usa colores vibrantes, texto grande, menos de 20% de la imagen</td></tr>
+        <tr><td><strong>📱 Instagram Story</strong></td><td>Vertical</td><td>1080×1920 px</td><td>15 seg</td><td>Agrega encuesta o pregunta para más interacción</td></tr>
+        <tr><td><strong>🎬 Instagram Reel</strong></td><td>Vertical</td><td>1080×1920 px</td><td>15-30 seg</td><td>Hook en los primeros 3 segundos o pierdes al usuario</td></tr>
+        <tr><td><strong>🎵 TikTok</strong></td><td>Vertical</td><td>1080×1920 px</td><td>15-60 seg</td><td>Música trending + texto en pantalla + CTA final</td></tr>
+        <tr><td><strong>📲 WhatsApp Estado</strong></td><td>Vertical</td><td>cualquier</td><td>30 seg</td><td>Máx 160 caracteres de texto, emojis llaman la atención</td></tr>
+        <tr><td><strong>🖼️ Flyer digital</strong></td><td>Vertical</td><td>800×1200 px</td><td>—</td><td>Logo + foto producto + precio + dónde comprar</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ct">🖼️ Elementos esenciales de un FLYER exitoso</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="concepto" style="margin:0;"><strong>1. Logo de la marca</strong><br/><span style="font-size:11px;">Visible, en la parte superior</span></div>
+      <div class="concepto" style="margin:0;"><strong>2. Foto del producto</strong><br/><span style="font-size:11px;">Fotorrealista, llamativa, bien iluminada</span></div>
+      <div class="concepto" style="margin:0;"><strong>3. Nombre + slogan</strong><br/><span style="font-size:11px;">Tipografía grande y legible</span></div>
+      <div class="concepto" style="margin:0;"><strong>4. Precio visible</strong><br/><span style="font-size:11px;">El precio debe verse fácilmente</span></div>
+      <div class="concepto" style="margin:0;"><strong>5. Dónde y cuándo</strong><br/><span style="font-size:11px;">"Descansos del Nico Buenaventura"</span></div>
+      <div class="concepto" style="margin:0;"><strong>6. CTA / contacto</strong><br/><span style="font-size:11px;">WhatsApp, usuario de Instagram o TikTok</span></div>
+    </div>
+  </div>
+
+  <!-- PROMPTS FLYER EN ESPAÑOL -->
+  <div class="card">
+    <div class="ct">📣 Prompts para FLYER con IA (en español)</div>
+    <div class="alerta">⚠️ ¡Cambia los campos en amarillo! Si copias el prompt sin cambiar nada, tu flyer será igual al de otro grupo.</div>
+
+    <div class="pw">
+      <div class="herr h-ide">🟣 Ideogram.ai</div>
+      <h4>Flyer de lanzamiento escolar</h4>
+      <div class="pbox" onclick="copyP(this)">
+        Flyer publicitario para marca estudiantil de alimentos "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", venta de malteadas de aguacate en colegio, precio "<span class="ped" contenteditable="true">$3.500 COP</span>", colores tropicales <span class="ped" contenteditable="true">verde vibrante y azul caribeño</span>, titular en negrita "¡YA LLEGÓ AL NICO!", personaje <span class="ped" contenteditable="true">aguacate animado feliz</span>, estilo juvenil colombiano, formato A5, incluir texto "Disponible en los descansos"
+      </div>
+      <div class="cambia-nota">Cambia: nombre · precio · colores · personaje (ej: "palmera sonriente", "ola del mar") · titular ("Solo hoy" / "Nuevo en el Nico")</div>
+      <button class="btn btn-sm" style="background:#7c3aed;color:#fff;margin-top:8px;border:none;cursor:pointer;" onclick="cpStatic(7)">📋 Copiar +20 XP</button>
+    </div>
+
+    <div class="pw">
+      <div class="herr h-can">🟢 Canva IA</div>
+      <h4>Post cuadrado para Instagram / WhatsApp</h4>
+      <div class="pbox" onclick="copyP(this)">
+        Post cuadrado 1080x1080px para redes sociales, marca de malteadas "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", fotografía estilo flat lay de aguacate y frutas tropicales frescas, fondo <span class="ped" contenteditable="true">verde pastel tropical</span>, texto de marca superpuesto en tipografía moderna, slogan "<span class="ped" contenteditable="true">La revolución del oro verde</span>", estética limpia y fresca de fotografía de alimentos
+      </div>
+      <div class="cambia-nota">Cambia: nombre · color de fondo · slogan · frutas del flat lay · estética (ej: "oscura y elegante", "colorida y tropical")</div>
+      <button class="btn btn-sm" style="background:#00c4b4;color:#fff;margin-top:8px;border:none;cursor:pointer;" onclick="cpStatic(8)">📋 Copiar +20 XP</button>
+    </div>
+  </div>
+
+  <!-- GUIONES TIKTOK -->
+  <div class="card">
+    <div class="ct">🎬 Guiones para TikTok y Reels</div>
+    <div class="gn">
+      <h3>🎯 Video 1 — El misterio (15 seg)</h3>
+      <div class="gn-tag">📱 Solo celular · Sin edición compleja</div>
+      <div class="gn-l"><strong>⚡ HOOK (seg 0-3) — texto grande en pantalla:</strong>"¿Ya probaste lo más rico del Nico? 👀"</div>
+      <div class="gn-l"><strong>🎥 DESARROLLO (seg 3-12) — plano de manos:</strong>Muestras proceso: aguacate → licuadora → vaso decorado con etiqueta. Texto: "Lo hacemos nosotros mismos 🥑"</div>
+      <div class="gn-l"><strong>📢 CTA (seg 12-15):</strong>"En los descansos del Nico. Solo $<span class="ped" contenteditable="true">3.500</span> parce. ¡Se acaban rápido! 🔥"</div>
+      <div class="gn-l"><strong>🎵 Música en CapCut:</strong>"Tropical beat" o "Dancehall Colombia" en Sound Library</div>
+      <button class="gn-copy" onclick="addXP(40,'¡Guión 1 listo! Ya tienen su primer TikTok.')">📋 Usar este guión +40 XP</button>
+    </div>
+    <div class="gn">
+      <h3>😂 Video 2 — Antes y después (20 seg)</h3>
+      <div class="gn-tag">📱 Celular · Transición simple en CapCut</div>
+      <div class="gn-l"><strong>⚡ HOOK (0-3s):</strong>"POV: tienes sed en el descanso 😩"</div>
+      <div class="gn-l"><strong>ANTES (3-10s):</strong>Cara triste mirando kiosco vacío. Texto: "Nada rico aquí..."</div>
+      <div class="gn-l"><strong>DESPUÉS (10-18s):</strong>Cara feliz tomando Awa-K-Te Flow. Texto: "Cuando el Nico tiene oro verde 🥑💚"</div>
+      <div class="gn-l"><strong>CTA (18-20s):</strong>"Búscanos en el descanso. ¡Antes de que se acaben!"</div>
+      <button class="gn-copy" onclick="addXP(40,'¡Guión 2 listo! ¡Ahora a filmar!')">📋 Usar este guión +40 XP</button>
+    </div>
+    <div class="gn">
+      <h3>🤖 Video 3 — Solo con IA, sin salir en cámara (20 seg)</h3>
+      <div class="gn-tag">🤖 Canva IA + CapCut + Suno · Paso a paso</div>
+      <div class="gn-l"><strong>Paso 1 — Canva/Ideogram:</strong>Genera 5 imágenes del producto (usa los prompts de fotorrealista de la pestaña Marca)</div>
+      <div class="gn-l"><strong>Paso 2 — Suno.com:</strong>Genera jingle gratuito (prompt más abajo)</div>
+      <div class="gn-l"><strong>Paso 3 — CapCut:</strong>Nueva creación → importa las 5 imágenes → "AI Script" → "publicidad malteada aguacate escolar juvenil"</div>
+      <div class="gn-l"><strong>Paso 4 — CapCut:</strong>Agrega jingle de Suno → "Auto Captions" para subtítulos → Exporta HD → ¡Listo!</div>
+      <button class="gn-copy" onclick="addXP(40,'¡Instrucciones listas! El futuro del marketing es IA.')">📋 Copiar instrucciones +40 XP</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🎵 Prompts para jingle con Suno IA (en español)</div>
+    <div class="pw">
+      <div class="herr h-sun">🎵 Suno.com — gratis</div>
+      <h4>Jingle tropical instrumental 15 segundos</h4>
+      <div class="pbox" onclick="copyP(this)">Jingle tropical animado de 15 segundos para marca colombiana de alimentos "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", ritmos caribeños colombianos, marimba y percusión ligera, melodía alegre y energética, sin letra solo melodía pegajosa, música para publicidad en redes sociales</div>
+      <div class="cambia-nota">Cambia: nombre de la marca · ritmo (ej: "cumbia", "vallenato", "reggaeton suave") · instrumentos</div>
+      <button class="btn btn-sm" style="background:#1a1a1a;color:#fff;margin-top:8px;border:none;cursor:pointer;" onclick="cpStatic(9)">📋 Copiar +20 XP</button>
+    </div>
+    <div class="pw">
+      <div class="herr h-sun">🎵 Suno.com — gratis</div>
+      <h4>Jingle con letra cumbia / champeta</h4>
+      <div class="pbox" onclick="copyP(this)">Jingle pegajoso de 20 segundos en español estilo cumbia colombiana sobre malteada de aguacate marca "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", letra juvenil y divertida, mencionar "fresca", "rica", "Santa Marta", ritmo caribeño animado, audiencia adolescente costeña</div>
+      <div class="cambia-nota">Cambia: nombre · palabras de la letra · ritmo · ciudad o barrio</div>
+      <button class="btn btn-sm" style="background:#1a1a1a;color:#fff;margin-top:8px;border:none;cursor:pointer;" onclick="cpStatic(10)">📋 Copiar +20 XP</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">📲 Estado de WhatsApp — Texto listo</div>
+    <div class="wa">
+      🥑 ¡YA LLEGÓ <span id="wa-nm">AWA-K-TE FLOW</span>! La malteada tropical del Nico Buenaventura 💚<br/><br/>
+      📍 En los descansos del colegio<br/>
+      💰 Solo $<span class="ped" contenteditable="true">3.500</span> pesitos<br/>
+      📲 Pide primero por este chat 👇<br/>
+      ⏰ ¡Se acaban rápido, parce!<br/><br/>
+      Compártelo con tus parceros 🔥
+    </div>
+    <button class="btn btn-vd btn-sm" style="margin-top:8px" onclick="addXP(20,'¡Estado listo!')">📋 Copiar estado +20 XP</button>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-vd btn-full" onclick="addXP(80,'¡Marketing completo! ¡Ya son influencers del Nico!');markTab(6)">✅ Marketing listo +80 XP</button>
+    </div>
+  </div>
+</div>
+<!-- ===== TAB 7: REDES SOCIALES ===== -->
+<div class="sec" id="s7">
+  <div id="nico-redes"></div>
+
+  <div class="paso act">
+    <div class="paso-n">1</div>
+    <h3>📲 ¿Por qué necesitas una cuenta para tu marca?</h3>
+    <p>Una cuenta de Instagram o TikTok para tu marca es tu <strong>tienda virtual gratuita</strong>. Funciona mientras duermes, llega a toda la comunidad del colegio y crea expectativa antes del día de ventas.</p>
+    <div class="concepto">
+      <strong>Cuenta personal vs cuenta de marca:</strong><br/>
+      • <strong>Cuenta personal:</strong> Tus fotos, tu vida, tus amigos. La usas para ti.<br/>
+      • <strong>Cuenta de marca:</strong> Solo contenido del negocio. Nombre de la empresa, logo, productos, precios, horarios.<br/>
+      • <strong>¿Cuál usar?</strong> Creen una cuenta nueva con el nombre de la marca. Es gratis y profesional.
+    </div>
+    <div class="ej">En vez de publicar desde @valentinalopez_23, publican desde @awakteflow.smarta — eso da imagen profesional y toda la comunidad del Nico sabe que es el negocio.</div>
+    <div class="tip-box">💡 <span>Si algún miembro del equipo ya tiene muchos seguidores, puede crear una <strong>subcuenta</strong> (cuenta adicional) en el mismo celular sin cerrar sesión. Así aprovechan la audiencia existente.</span></div>
+  </div>
+
+  <!-- INSTAGRAM -->
+  <div class="red-card ig">
+    <div class="red-hdr">
+      <div class="red-ico" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);">📸</div>
+      <div><div class="red-titulo" style="color:#E1306C;">Instagram para tu marca</div><div class="red-sub">La red más visual — ideal para fotos del producto y stories</div></div>
+    </div>
+
+    <div class="paso act" style="margin:0 0 12px;">
+      <div class="paso-n" style="background:#E1306C;">A</div>
+      <h3 style="color:#E1306C;">Crear cuenta nueva de Instagram para la marca</h3>
+      <div class="pasos-lista">
+        <div class="paso-item ig"><div class="paso-txt"><strong>Descargar Instagram (si no lo tienes)</strong><span>Busca "Instagram" en Play Store (Android) o App Store (iPhone) y descárgalo gratis.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Abrir la app → "Crear cuenta nueva"</strong><span>En la pantalla de inicio toca "¿No tienes cuenta? Regístrate" o "Crear cuenta nueva".</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Ingresar correo electrónico del negocio</strong><span>Creen un Gmail nuevo solo para la marca. Ejemplo: awakteflow@gmail.com — ¡no usen el correo personal!</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Elegir el nombre de usuario (@)</strong><span>Usa el nombre de tu marca sin espacios ni caracteres especiales. Ejemplo: @awakteflow o @awakteflow_smarta — que sea fácil de buscar y recordar.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Configurar como Cuenta de Creador o Empresa</strong><span>Ve a Configuración → Tipo de cuenta → "Cambiar a cuenta profesional" → elige "Creador" o "Empresa" → Categoría: Alimentos y bebidas.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Subir foto de perfil = tu LOGO</strong><span>Usa el logo que generaron con IA. Imagen cuadrada, clara y reconocible. Toca el ícono de la cámara en tu perfil.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Escribir la BIO del perfil</strong><span>Máximo 150 caracteres. Incluye: qué vendes + dónde + emoji. Ejemplo: "🥑 Malteadas artesanales de aguacate | IED Nicolás Buenaventura | DM para pedir"</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Activar los botones de contacto</strong><span>En perfil profesional puedes agregar WhatsApp como botón de contacto directo. Ve a Editar perfil → Opciones de contacto → WhatsApp.</span></div></div>
+      </div>
+    </div>
+
+    <div class="paso act" style="margin:0 0 12px;">
+      <div class="paso-n" style="background:#E1306C;">B</div>
+      <h3 style="color:#E1306C;">Crear subcuenta desde cuenta personal existente</h3>
+      <p style="font-size:13px;color:var(--tx2);">Si alguien del grupo ya tiene Instagram con muchos seguidores, puede crear una cuenta adicional sin cerrar sesión.</p>
+      <div class="pasos-lista">
+        <div class="paso-item ig"><div class="paso-txt"><strong>Ir a tu perfil personal de Instagram</strong><span>Toca el ícono de tu foto de perfil en la esquina inferior derecha.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Tocar tu nombre de usuario en la parte superior</strong><span>Aparece un menú desplegable con tus cuentas actuales y la opción "Añadir cuenta".</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Tocar "Añadir cuenta" → "Crear cuenta nueva"</strong><span>Sigue el proceso de registro con el correo de la marca. En segundos tienes la segunda cuenta lista.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Cambiar entre cuentas con un toque</strong><span>Toca tu foto de perfil → toca el nombre de la cuenta que quieres usar. Sin cerrar sesión, sin contraseñas.</span></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="border:1px solid #fce7f3;background:#fdf2f8;">
+      <div class="ct" style="color:#E1306C;">📋 Tabla: Cómo publicar en Instagram paso a paso con IA</div>
+      <table class="tbl">
+        <thead><tr><th>Paso</th><th>Qué hacer</th><th>Herramienta IA gratis</th><th>Tiempo</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Generar imagen del producto con prompt</td><td>Ideogram.ai o Canva IA</td><td>5 min</td></tr>
+          <tr><td>2</td><td>Quitar el fondo de la foto del producto</td><td>Remove.bg</td><td>1 min</td></tr>
+          <tr><td>3</td><td>Crear el flyer con logo + imagen + precio</td><td>Canva (plantilla)</td><td>10 min</td></tr>
+          <tr><td>4</td><td>Escribir el caption (texto del post)</td><td>ChatGPT o Gemini gratis</td><td>3 min</td></tr>
+          <tr><td>5</td><td>Buscar hashtags relevantes</td><td>Hashtagify.me (gratis)</td><td>2 min</td></tr>
+          <tr><td>6</td><td>Publicar en el momento de mayor tráfico</td><td>Instagram (manual)</td><td>1 min</td></tr>
+        </tbody>
+      </table>
+      <div class="concepto" style="margin-top:10px;">
+        <strong>Mejores horarios para publicar en el colegio:</strong><br/>
+        ⏰ 6:00–7:00 AM (antes de entrar al colegio) · 🍽️ 12:00 PM (hora de almuerzo) · 🌙 6:00–8:00 PM (después del colegio)
+      </div>
+      <div class="concepto">
+        <strong>Hashtags recomendados para su producto:</strong><br/>
+        #SantaMarta #NicoBuenaventura #Emprendimiento #MaltadaDeAguacate #ComidaEscolar #JovenesEmprendedores #Colombia #AwaKTeFlow · <em>(cambien el último por el nombre de su marca)</em>
+      </div>
+    </div>
+
+    <div class="card" style="border:1px solid #fce7f3;background:#fdf2f8;">
+      <div class="ct" style="color:#E1306C;">🎬 Cómo subir tu primer REEL de Instagram con IA</div>
+      <div class="pasos-lista">
+        <div class="paso-item ig"><div class="paso-txt"><strong>Crear el video con CapCut IA</strong><span>Abre CapCut → Nueva creación → Importa tus imágenes del producto → Usa "Script" de IA o edita manualmente.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Agregar subtítulos automáticos</strong><span>En CapCut: Texto → Auto Captions → selecciona el idioma Español → genera automáticamente.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Agregar música o jingle</strong><span>Importa el jingle de Suno o usa la librería de CapCut: Sound → busca "tropical" o "dancehall".</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Exportar en HD</strong><span>Toca el botón de exportar en la esquina superior → selecciona 1080p → guardar en galería.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Subir a Instagram como Reel</strong><span>Toca el + en Instagram → Selecciona "Reel" → elige el video de la galería → agrega texto, stickers y música de tendencia.</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Escribir el caption y agregar hashtags</strong><span>Escribe un texto corto con el hook (máx 2 líneas visibles) + los hashtags al final. Ejemplo: "¿Ya la probaste? 🥑 La malteada que está cambiando los descansos del Nico 👇 #AwaKTeFlow #NicoBuenaventura"</span></div></div>
+        <div class="paso-item ig"><div class="paso-txt"><strong>Compartir en Stories también</strong><span>Después de publicar el Reel, toca los 3 puntos → "Compartir en tu historia" → Publícalo también como story con stickers interactivos.</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIKTOK -->
+  <div class="red-card tt">
+    <div class="red-hdr">
+      <div class="red-ico" style="background:#000;">🎵</div>
+      <div><div class="red-titulo" style="color:#000;">TikTok para tu marca</div><div class="red-sub">La app de videos cortos — viral más fácil que Instagram</div></div>
+    </div>
+
+    <div class="paso act" style="margin:0 0 12px;">
+      <div class="paso-n" style="background:#000;">A</div>
+      <h3>Crear cuenta de TikTok para la marca</h3>
+      <div class="pasos-lista">
+        <div class="paso-item tt"><div class="paso-txt"><strong>Descargar TikTok</strong><span>Busca "TikTok" en Play Store o App Store. Gratis.</span></div></div>
+        <div class="paso-item tt"><div class="paso-txt"><strong>Registrarse con el correo de la marca</strong><span>Usa el mismo Gmail que crearon para Instagram. Un correo, varios usos.</span></div></div>
+        <div class="paso-item tt"><div class="paso-txt"><strong>Elegir nombre de usuario</strong><span>Usa el mismo que en Instagram para que la gente los encuentre fácil. Ejemplo: @awakteflow</span></div></div>
+        <div class="paso-item tt"><div class="paso-txt"><strong>Configurar cuenta de empresa</strong><span>Perfil → los 3 puntos (ajustes) → Administrar cuenta → Cambiar a cuenta de empresa → Alimentos y bebidas.</span></div></div>
+        <div class="paso-item tt"><div class="paso-txt"><strong>Foto de perfil y BIO</strong><span>Sube el logo. BIO: "🥑 [Nombre marca] | Malteadas artesanales | IED Nicolás Buenaventura | 📲 DM para pedir"</span></div></div>
+        <div class="paso-item tt"><div class="paso-txt"><strong>Agregar enlace de WhatsApp</strong><span>En la BIO puedes poner un enlace. Usa wa.me/57TUNUMERO para que te escriban directo a WhatsApp.</span></div></div>
+      </div>
+    </div>
+
+    <div class="paso act" style="margin:0 0 12px;">
+      <div class="paso-n" style="background:#000;">B</div>
+      <h3>Crear subcuenta TikTok desde cuenta personal</h3>
+      <div class="pasos-lista">
+        <div class="paso-item tt"><div class="paso-txt"><strong>Ir a tu perfil de TikTok</strong><span>Toca el ícono de persona en la esquina inferior derecha.</span></div></div>
+        <div class="paso-item tt"><div class="paso-txt"><strong>Tocar el ícono de persona con + en la esquina superior</strong><span>Aparece la opción "Añadir cuenta" donde puedes registrar una cuenta nueva sin cerrar la sesión actual.</span></div></div>
+        <div class="paso-item tt"><div class="paso-txt"><strong>Registrar la cuenta de la marca</strong><span>Usa el correo de la empresa. Configura el perfil con logo, nombre y BIO profesional.</span></div></div>
+        <div class="paso-item tt"><div class="paso-txt"><strong>Cambiar entre cuentas fácilmente</strong><span>Toca tu foto de perfil en la esquina superior → aparecen tus cuentas → toca la que necesitas.</span></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="border:1px solid #e5e7eb;background:#f9f9f9;">
+      <div class="ct">📋 Tabla: Cómo subir tu primer TikTok con IA</div>
+      <table class="tbl">
+        <thead><tr><th>Paso</th><th>Qué hacer</th><th>Herramienta</th><th>Tip clave</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Grabar el video según el guión</td><td>Cámara del celular</td><td>Iluminación natural, fondo limpio o con hojas tropicales</td></tr>
+          <tr><td>2</td><td>Editar en CapCut con efectos</td><td>CapCut IA — gratis</td><td>Usa transiciones "Slide" o "Zoom" para dinamismo</td></tr>
+          <tr><td>3</td><td>Agregar texto en pantalla</td><td>CapCut</td><td>Texto grande, color contrastante, en los primeros 3 seg</td></tr>
+          <tr><td>4</td><td>Poner música trending</td><td>CapCut Sound Library</td><td>Busca sonidos que están en tendencia en Colombia</td></tr>
+          <tr><td>5</td><td>Activar auto-subtítulos</td><td>CapCut — Texto/Auto</td><td>Muchos ven TikTok sin sonido — los subtítulos son clave</td></tr>
+          <tr><td>6</td><td>Subir a TikTok</td><td>TikTok app</td><td>Agrega descripción corta + 3-5 hashtags + mención al colegio</td></tr>
+          <tr><td>7</td><td>Responder comentarios en 1 hora</td><td>TikTok</td><td>El algoritmo premia la interacción rápida con más alcance</td></tr>
+        </tbody>
+      </table>
+      <div class="concepto" style="margin-top:10px;">
+        <strong>Características de un TikTok exitoso para su producto:</strong><br/>
+        ✅ Duración: 15-30 segundos (ni muy corto ni muy largo)<br/>
+        ✅ Hook visual en el segundo 1 (no en el segundo 3)<br/>
+        ✅ Texto en pantalla todo el tiempo (muchos sin sonido)<br/>
+        ✅ Música que esté en tendencia en Colombia<br/>
+        ✅ Mostrar el proceso de preparación (genera curiosidad)<br/>
+        ✅ Cara feliz al tomar el producto (genera deseo)<br/>
+        ✅ Precio visible antes del final<br/>
+        ✅ Publicar mínimo 3 veces por semana
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="red-card" style="border-top-color:#25D366;">
+    <div class="red-hdr">
+      <div class="red-ico" style="background:#dcfce7;">💬</div>
+      <div><div class="red-titulo" style="color:#16A34A;">WhatsApp Business para pedidos</div><div class="red-sub">La herramienta más poderosa para preventa en el colegio</div></div>
+    </div>
+    <div class="pasos-lista">
+      <div class="paso-item wa"><div class="paso-txt"><strong>Descargar WhatsApp Business (app separada)</strong><span>Es diferente al WhatsApp normal. Busca "WhatsApp Business" en la tienda. Gratis.</span></div></div>
+      <div class="paso-item wa"><div class="paso-txt"><strong>Registrar con el número del negocio</strong><span>Idealmente un número dedicado para la empresa. Si no tienen uno extra, usen el de quien será el Director de Marketing.</span></div></div>
+      <div class="paso-item wa"><div class="paso-txt"><strong>Configurar el perfil de empresa</strong><span>Nombre: el de la marca · Descripción: qué venden · Dirección: IED Nicolás Buenaventura · Horario: horarios de venta.</span></div></div>
+      <div class="paso-item wa"><div class="paso-txt"><strong>Crear el catálogo de productos</strong><span>WhatsApp Business permite agregar fotos, nombre, descripción y precio de cada producto. Los clientes lo ven como una tienda.</span></div></div>
+      <div class="paso-item wa"><div class="paso-txt"><strong>Crear respuestas rápidas</strong><span>Configuración → Herramientas para la empresa → Respuestas rápidas. Guarda mensajes frecuentes como "Hola, los precios son..." para no escribir lo mismo 50 veces.</span></div></div>
+      <div class="paso-item wa"><div class="paso-txt"><strong>Crear grupo de pedidos o lista de difusión</strong><span>Lista de difusión: envía el menú diario a todos sin que se vean entre sí (más profesional que un grupo). Perfecto para la preventa del día.</span></div></div>
+    </div>
+    <div class="concepto" style="margin-top:10px;">
+      <strong>Estrategia de preventa WhatsApp:</strong><br/>
+      📲 Noche anterior: Estado con foto del producto del día siguiente<br/>
+      🌅 7:00 AM: Mensaje a lista de difusión: "¡Hoy hay Awa-K-Te Flow en los descansos! Cupo limitado. ¿Apartas el tuyo?" <br/>
+      ⏰ Descanso: Los que apartaron tienen prioridad → sensación de exclusividad → más ventas
+    </div>
+  </div>
+
+  <!-- CÓMO CRECER ORGÁNICAMENTE -->
+  <div class="card">
+    <div class="ct">📈 Cómo crecer la cuenta sin pagar publicidad</div>
+    <table class="tbl">
+      <thead><tr><th>Estrategia</th><th>Cómo hacerlo</th><th>Resultado esperado</th></tr></thead>
+      <tbody>
+        <tr><td>🤝 <strong>Colaboraciones</strong></td><td>Inviten a un compañero popular a probar el producto en video y que lo comparta en sus redes</td><td>Acceso a sus seguidores (audiencia nueva)</td></tr>
+        <tr><td>🏆 <strong>Concurso</strong></td><td>"Comenta tu sabor favorito y gana una malteada gratis" — condición: seguir la cuenta y compartir el post</td><td>Más seguidores + interacción alta</td></tr>
+        <tr><td>📢 <strong>Hashtags del colegio</strong></td><td>Usen #NicoBuenaventura #SMartaEmprendedora en todos los posts</td><td>Visibilidad dentro de la comunidad</td></tr>
+        <tr><td>📲 <strong>Stories interactivas</strong></td><td>Encuesta: "¿Aguacate solo o con maracuyá?" · Cuenta regresiva al día de ventas · Pregunta: "¿A qué sabe la revolución verde?"</td><td>Más engagement = más alcance</td></tr>
+        <tr><td>🎯 <strong>Publicar en horario pico</strong></td><td>7 AM, 12 PM y 7 PM son los mejores momentos en Colombia</td><td>Más visualizaciones orgánicas</td></tr>
+        <tr><td>🔁 <strong>Reel del proceso</strong></td><td>Muestra cómo preparan la malteada paso a paso — la autenticidad vende más que la producción perfecta</td><td>Mayor conexión emocional con la audiencia</td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box" style="margin-top:10px;">💡 <span>El secreto del crecimiento orgánico es la CONSTANCIA. 3 publicaciones por semana durante 4 semanas generan más resultados que 20 posts en un solo día.</span></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-vd btn-full" onclick="addXP(120,'¡Redes dominadas! Ya son community managers.');markTab(7)">✅ Redes listas +120 XP</button>
+  </div>
+</div>
+<!-- ===== TAB 8: AVATAR ===== -->
+<div class="sec" id="s8">
+  <div id="nico-av"></div>
+  <div class="paso act">
+    <div class="paso-n">1</div>
+    <h3>🧑‍🎤 ¿Para qué sirve un avatar de marca?</h3>
+    <div class="concepto">Un <strong>avatar</strong> es tu versión ilustrada o animada. Lo usas para:<br/>• Representarte en redes sin salir en cámara<br/>• Dar imagen consistente y profesional a la marca<br/>• Crear videos y stories con IA sin grabar nada<br/>• Conectar con la audiencia de forma divertida</div>
+    <div class="ej">Nico (el personaje de este AVA) es un avatar. Cada miembro del equipo puede tener el suyo y usarlo en distintas plataformas.</div>
+  </div>
+  <div class="card">
+    <div class="ct">🧑‍🎤 Diseña tu avatar</div>
+    <div class="av-grid">
+      <div>
+        <div class="ig"><label>Tono de piel</label>
+          <div class="og">
+            <div class="ob sel" onclick="setAv('piel',this,'#F4C285')"><div style="width:18px;height:18px;border-radius:50%;background:#F4C285;margin:0 auto 3px;border:1px solid #ddd;"></div>Clara</div>
+            <div class="ob" onclick="setAv('piel',this,'#C68642')"><div style="width:18px;height:18px;border-radius:50%;background:#C68642;margin:0 auto 3px;border:1px solid #ddd;"></div>Media</div>
+            <div class="ob" onclick="setAv('piel',this,'#7B3F00')"><div style="width:18px;height:18px;border-radius:50%;background:#7B3F00;margin:0 auto 3px;border:1px solid #ddd;"></div>Oscura</div>
+          </div>
+        </div>
+        <div class="ig"><label>Cabello</label>
+          <div class="og">
+            <div class="ob sel" onclick="setAv('pelo',this,'corto')">✂️ Corto</div>
+            <div class="ob" onclick="setAv('pelo',this,'rizado')">🌀 Rizado</div>
+            <div class="ob" onclick="setAv('pelo',this,'largo')">💇 Largo</div>
+            <div class="ob" onclick="setAv('pelo',this,'afro')">✨ Afro</div>
+            <div class="ob" onclick="setAv('pelo',this,'trenzas')">🤝 Trenzas</div>
+            <div class="ob" onclick="setAv('pelo',this,'gorra')">🧢 Gorra</div>
+          </div>
+        </div>
+        <div class="ig"><label>Color de cabello</label>
+          <div class="cr">
+            <div class="cs sel" style="background:#1a0800" data-c="#1a0800" onclick="setAvC('cpelo',this,'#1a0800')"></div>
+            <div class="cs" style="background:#6B3A2A" data-c="#6B3A2A" onclick="setAvC('cpelo',this,'#6B3A2A')"></div>
+            <div class="cs" style="background:#C49A2A" data-c="#C49A2A" onclick="setAvC('cpelo',this,'#C49A2A')"></div>
+            <div class="cs" style="background:#EF4444" data-c="#EF4444" onclick="setAvC('cpelo',this,'#EF4444')"></div>
+            <div class="cs" style="background:#8B5CF6" data-c="#8B5CF6" onclick="setAvC('cpelo',this,'#8B5CF6')"></div>
+            <div class="cs" style="background:#22C55E" data-c="#22C55E" onclick="setAvC('cpelo',this,'#22C55E')"></div>
+            <input type="color" class="ci" value="#1a0800" oninput="setAvCu('cpelo',this.value)"/>
+          </div>
+        </div>
+        <div class="ig"><label>Ropa</label>
+          <div class="og">
+            <div class="ob sel" onclick="setAv('ropa',this,'uniforme')">👔 Uniforme NB</div>
+            <div class="ob" onclick="setAv('ropa',this,'casual')">👕 Casual</div>
+            <div class="ob" onclick="setAv('ropa',this,'deporte')">🏃 Deporte</div>
+            <div class="ob" onclick="setAv('ropa',this,'delantal')">👨‍🍳 Chef</div>
+            <div class="ob" onclick="setAv('ropa',this,'formal')">🧥 Formal</div>
+            <div class="ob" onclick="setAv('ropa',this,'ejecutivo')">🤵 Ejecutivo</div>
+          </div>
+        </div>
+        <div class="ig"><label>Color de ropa</label>
+          <div class="cr">
+            <div class="cs sel" style="background:#003B8E" data-c="#003B8E" onclick="setAvC('cropa',this,'#003B8E')"></div>
+            <div class="cs" style="background:#16A34A" data-c="#16A34A" onclick="setAvC('cropa',this,'#16A34A')"></div>
+            <div class="cs" style="background:#EF4444" data-c="#EF4444" onclick="setAvC('cropa',this,'#EF4444')"></div>
+            <div class="cs" style="background:#EA580C" data-c="#EA580C" onclick="setAvC('cropa',this,'#EA580C')"></div>
+            <div class="cs" style="background:#8B5CF6" data-c="#8B5CF6" onclick="setAvC('cropa',this,'#8B5CF6')"></div>
+            <div class="cs" style="background:#FFD700" data-c="#FFD700" onclick="setAvC('cropa',this,'#FFD700')"></div>
+            <input type="color" class="ci" value="#003B8E" oninput="setAvCu('cropa',this.value)"/>
+          </div>
+        </div>
+        <div class="ig"><label>Accesorio</label>
+          <div class="og">
+            <div class="ob sel" onclick="setAv('acc',this,'')">❌ Ninguno</div>
+            <div class="ob" onclick="setAv('acc',this,'gafas')">🕶️ Gafas</div>
+            <div class="ob" onclick="setAv('acc',this,'auriculares')">🎧 Audífonos</div>
+            <div class="ob" onclick="setAv('acc',this,'celular')">📱 Celular</div>
+            <div class="ob" onclick="setAv('acc',this,'mochila')">🎒 Mochila</div>
+            <div class="ob" onclick="setAv('acc',this,'corona')">👑 Corona</div>
+          </div>
+        </div>
+        <div class="ig"><label>Expresión</label>
+          <div class="og">
+            <div class="ob sel" onclick="setAv('expr',this,'feliz')">😄 Feliz</div>
+            <div class="ob" onclick="setAv('expr',this,'cool')">😎 Cool</div>
+            <div class="ob" onclick="setAv('expr',this,'emocionado')">🤩 Emocionado</div>
+            <div class="ob" onclick="setAv('expr',this,'serio')">😤 Serio</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="av-prev">
+          <p style="font-size:10px;font-weight:900;color:var(--gs3);margin-bottom:8px;">VISTA PREVIA</p>
+          <canvas id="av-c" width="150" height="190" style="border-radius:10px;background:#e8f0fb;display:block;margin:0 auto;"></canvas>
+          <p>Vista simplificada · El prompt de IA genera tu versión HD</p>
+          <button class="btn btn-am btn-full btn-sm" style="margin-top:8px" onclick="addXP(60,'¡Avatar listo! Ya tienes identidad visual propia.');markTab(8)">✅ Guardar +60 XP</button>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--azulc);border-radius:var(--r);padding:14px;margin-top:12px;">
+      <div style="font-weight:900;font-size:13px;color:var(--azul);margin-bottom:8px;">📋 Tu prompt personalizado para generar el avatar en HD (en español)</div>
+      <div class="pbox" id="av-prompt" style="font-size:12px;line-height:1.8;">Personaje avatar de caricatura, estudiante colombiano adolescente de 15 años, tono de piel clara, cabello corto oscuro, usando uniforme escolar azul marino, expresión feliz y sonriente, sosteniendo un vaso de malteada de aguacate verde, estilo diseño plano caricatura, fondo blanco, arte estilo sticker, adecuado para promoción en redes sociales</div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn btn-az btn-sm" onclick="copyAvP()">📋 Copiar mi prompt</button>
+        <a href="https://ideogram.ai" target="_blank" class="btn btn-sm btn-gs">🔗 Generar en Ideogram</a>
+        <a href="https://firefly.adobe.com" target="_blank" class="btn btn-sm btn-gs">🔗 Adobe Firefly</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🤳 Prompts para usar tu avatar en contenido (en español)</div>
+    <div class="alerta">⚠️ ¡Cambia los campos en amarillo! Si copias sin cambiar, todos los grupos tendrán el mismo avatar en sus posts.</div>
+
+    <div class="pw">
+      <div class="herr h-ide">🟣 Ideogram.ai — sin registro</div>
+      <h4>Avatar sosteniendo el producto — para posts</h4>
+      <div class="pbox" onclick="copyP(this)">[Pega aquí la descripción de tu avatar], sosteniendo un vaso alto de malteada etiquetado "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", pose de pulgar arriba, fondo <span class="ped" contenteditable="true">tropical colorido con hojas verdes y flores exóticas</span>, burbuja de diálogo que dice "<span class="ped" contenteditable="true">¡Pruébala parce!</span>", imagen promocional para redes sociales, ilustración caricatura de alta calidad</div>
+      <div class="cambia-nota">Cambia: descripción de tu avatar · nombre de tu producto · fondo · texto del diálogo</div>
+      <button class="btn btn-sm" style="background:#7c3aed;color:#fff;margin-top:8px;border:none;cursor:pointer;" onclick="addXP(20,'¡Prompt avatar copiado!')">📋 Copiar +20 XP</button>
+    </div>
+
+    <div class="pw">
+      <div class="herr h-ide">🟣 Ideogram.ai</div>
+      <h4>Avatar en el puesto de ventas del colegio</h4>
+      <div class="pbox" onclick="copyP(this)">[Pega descripción de tu avatar] de pie detrás de un pequeño puesto de ventas escolar, con pancarta que dice "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", vasos y frutas tropicales en exhibición, fondo de <span class="ped" contenteditable="true">pasillo del colegio colombiano</span>, escena divertida e invitante, estilo ilustración plana, colores vibrantes</div>
+      <div class="cambia-nota">Cambia: nombre · fondo (ej: "patio del recreo", "cafetería", "salón de clases") · objetos en el puesto</div>
+      <button class="btn btn-sm" style="background:#7c3aed;color:#fff;margin-top:8px;border:none;cursor:pointer;" onclick="addXP(20,'¡Prompt copiado!')">📋 Copiar +20 XP</button>
+    </div>
+
+    <div class="pw">
+      <div class="herr h-cap">🎬 CapCut IA — gratis en celular</div>
+      <h4>Video animado de tu avatar sin salir en cámara</h4>
+      <div style="background:#fff3f3;border-radius:var(--rs);padding:12px;font-size:12px;line-height:1.9;color:#333;">
+        <strong>Paso 1:</strong> Genera tu imagen de avatar en HD con Ideogram usando tu prompt personalizado<br/>
+        <strong>Paso 2:</strong> Abre CapCut → Nueva creación → importa la imagen del avatar<br/>
+        <strong>Paso 3:</strong> Toca "Efectos" → busca "AI Portrait" o "Foto en movimiento" para animar el rostro 🤖<br/>
+        <strong>Paso 4:</strong> Agrega texto: "¡Hola! Soy [tu nombre] de <span class="ped" contenteditable="true">Awa-K-Te Flow</span> 🥑"<br/>
+        <strong>Paso 5:</strong> Activa "Auto Captions" para subtítulos automáticos en español<br/>
+        <strong>Paso 6:</strong> Música → busca "tropical" o "cumbia" en Sound Library (gratis)<br/>
+        <strong>Paso 7:</strong> Exporta en HD → sube a TikTok e Instagram Reel
+      </div>
+      <button class="btn btn-sm" style="background:#ff004f;color:#fff;margin-top:8px;border:none;cursor:pointer;" onclick="addXP(25,'¡Instrucciones copiadas!')">📋 Copiar pasos +25 XP</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 9: STORY ===== -->
+<div class="sec" id="s9">
+  <div id="nico-story"></div>
+  <div class="paso act">
+    <div class="paso-n">1</div>
+    <h3>🎬 ¿Qué es un storyboard?</h3>
+    <div class="concepto">Un <strong>storyboard</strong> es una secuencia de imágenes o dibujos que muestran cómo será el video antes de grabarlo. Es el mapa del video. Los grandes directores siempre los hacen antes de filmar.</div>
+    <div class="ej">6 imágenes en Ideogram + CapCut + jingle de Suno = un video de 20 segundos 100% profesional sin gastar un peso.</div>
+  </div>
+  <div class="card">
+    <div class="ct">🎬 Storyboard: Historia de Awa-K-Te Flow</div>
+    <div class="sb-grid">
+      <div class="sf"><div class="sf-n">1</div><div class="sf-i">🌅</div><div class="sf-t">Escena 1 (0-3s)</div><div class="sf-d">Avatar aburrido en el descanso. Texto pantalla: "¿Otro recreo igual? 😩" Fondo: pasillo del Nico.</div></div>
+      <div class="sf"><div class="sf-n">2</div><div class="sf-i">👃</div><div class="sf-t">Escena 2 (3-6s)</div><div class="sf-d">Huele algo increíble. Expresión de sorpresa. Texto: "Espera... ¿qué es ese olor?" Música se eleva.</div></div>
+      <div class="sf"><div class="sf-n">3</div><div class="sf-i">🏃</div><div class="sf-t">Escena 3 (6-9s)</div><div class="sf-d">Corre hacia el puesto. Texto: "¡Awa-K-Te Flow llegó al Nico! 🥑" La música se acelera.</div></div>
+      <div class="sf"><div class="sf-n">4</div><div class="sf-i">🥑</div><div class="sf-t">Escena 4 (9-13s)</div><div class="sf-d">Primer plano fotorrealista del producto. Ingredientes aparecen en texto animado. Fondo tropical.</div></div>
+      <div class="sf"><div class="sf-n">5</div><div class="sf-i">😍</div><div class="sf-t">Escena 5 (13-17s)</div><div class="sf-d">Avatar toma la malteada. Ojos brillantes. Texto: "¡Esto es la revolución del oro verde! 💚"</div></div>
+      <div class="sf"><div class="sf-n">6</div><div class="sf-i">📍</div><div class="sf-t">Escena 6 (17-20s)</div><div class="sf-d">Logo + precio + dónde encontrarlos. Texto: "Solo $3.500 · Descansos del Nico · @awaKTeFlow"</div></div>
+    </div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn btn-am" onclick="dlStory()">⬇️ Descargar storyboard</button>
+      <button class="btn btn-vd" onclick="addXP(70,'¡Storyboard listo! ¡Ahora a filmar!');markTab(9)">✅ Listo +70 XP</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🎨 Prompts para cada escena con Ideogram (en español)</div>
+    <div class="alerta">⚠️ Personaliza la descripción de tu avatar en cada prompt. Sin personalización, las imágenes de todos los grupos serán iguales.</div>
+    <div class="pw">
+      <div class="herr h-ide">🟣 Escena 1 — El aburrimiento</div>
+      <div class="pbox" onclick="copyP(this)">Personaje avatar caricatura [describe aquí tu avatar: tono de piel, cabello, ropa], sentado aburrido en colegio colombiano, postura encorvada, expresión de aburrimiento con ojos caídos, fondo pasillo escolar, burbuja de pensamiento con "😴", estilo caricatura plana, colores vibrantes, marco de historia de redes sociales, borde blanco</div>
+      <div class="cambia-nota">Cambia: descripción completa de tu avatar (piel, pelo, ropa, accesorios)</div>
+      <button class="btn btn-sm" style="background:#7c3aed;color:#fff;margin-top:6px;border:none;cursor:pointer;" onclick="addXP(15,'Escena 1 lista!')">📋 Copiar escena 1 +15 XP</button>
+    </div>
+    <div class="pw">
+      <div class="herr h-ide">🟣 Escena 4 — El producto estelar</div>
+      <div class="pbox" onclick="copyP(this)">Fotografía publicitaria profesional de malteada de <span class="ped" contenteditable="true">aguacate y maracuyá</span>, vaso transparente alto con bebida verde cremosa, decorado con <span class="ped" contenteditable="true">rodajas de aguacate y flores tropicales</span>, gotas de condensación en el vaso, fondo <span class="ped" contenteditable="true">follaje tropical colombiano vibrante</span>, iluminación dramática de estudio, fotografía de alimentos premium, hiperrrealista, colores saturados</div>
+      <div class="cambia-nota">Cambia: tipo de bebida · decoración · fondo · estilo de iluminación</div>
+      <button class="btn btn-sm" style="background:#7c3aed;color:#fff;margin-top:6px;border:none;cursor:pointer;" onclick="addXP(15,'Escena 4 lista!')">📋 Copiar escena 4 +15 XP</button>
+    </div>
+    <div class="pw">
+      <div class="herr h-ide">🟣 Escena 6 — El cierre con datos</div>
+      <div class="pbox" onclick="copyP(this)">Tarjeta final promocional para marca "<span class="ped" contenteditable="true">Awa-K-Te Flow</span>", avatar caricatura dando pulgar arriba, texto en negrita "¡Solo $<span class="ped" contenteditable="true">3.500</span>!", "IED Nicolás Buenaventura · Descansos", colores <span class="ped" contenteditable="true">verde y azul</span> de la marca, confeti y celebración, diseño call-to-action, formato vertical historia redes sociales</div>
+      <div class="cambia-nota">Cambia: nombre · precio · colores · texto de ubicación</div>
+      <button class="btn btn-sm" style="background:#7c3aed;color:#fff;margin-top:6px;border:none;cursor:pointer;" onclick="addXP(15,'Escena final lista!')">📋 Copiar escena final +15 XP</button>
+    </div>
+    <div class="tip-box">💡 <span>Proceso completo GRATIS: Ideogram (6 imágenes) → CapCut (une las imágenes + texto + efectos) → Suno (jingle de fondo) → CapCut (Auto Captions) → Exportar → ¡Subir a TikTok e Instagram!</span></div>
+  </div>
+</div>
+
+<!-- ===== TAB 10: LOGROS ===== -->
+<div class="sec" id="s10">
+  <div class="card">
+    <div class="ct">🏅 Tus logros y nivel emprendedor</div>
+    <div style="text-align:center;margin-bottom:14px;">
+      <div style="font-family:'Fredoka One',cursive;font-size:38px;color:var(--azul);">⚡ <span id="xp-lg">0</span> XP</div>
+      <div style="font-size:13px;color:var(--gs3);font-weight:700;">Nivel <span id="nv-lg">1</span> — <span id="nv-tit">Aprendiz Emprendedor</span></div>
+      <div class="pg-bar" style="margin:10px auto;max-width:300px;height:12px;background:var(--gs2);border-radius:10px;overflow:hidden;">
+        <div class="pg-fill" id="pf-lg" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="lg-grid">
+      <div class="lg lck" id="lg-0"><div class="lg-i">🚀</div><div class="lg-n">Arrancaste</div></div>
+      <div class="lg lck" id="lg-1"><div class="lg-i">💡</div><div class="lg-n">Ficha lista</div></div>
+      <div class="lg lck" id="lg-2"><div class="lg-i">🏷️</div><div class="lg-n">Marca creada</div></div>
+      <div class="lg lck" id="lg-3"><div class="lg-i">📄</div><div class="lg-n">Empresa SAS</div></div>
+      <div class="lg lck" id="lg-4"><div class="lg-i">🏷️</div><div class="lg-n">Etiqueta pro</div></div>
+      <div class="lg lck" id="lg-5"><div class="lg-i">💰</div><div class="lg-n">Contador/a</div></div>
+      <div class="lg lck" id="lg-6"><div class="lg-i">📱</div><div class="lg-n">Marketero/a</div></div>
+      <div class="lg lck" id="lg-7"><div class="lg-i">📲</div><div class="lg-n">Community Mgr</div></div>
+      <div class="lg lck" id="lg-8"><div class="lg-i">🧑‍🎤</div><div class="lg-n">Avatar pro</div></div>
+      <div class="lg lck" id="lg-9"><div class="lg-i">🎬</div><div class="lg-n">Director/a</div></div>
+      <div class="lg lck" id="lg-10"><div class="lg-i">🔥</div><div class="lg-n">100% completo</div></div>
+      <div class="lg lck" id="lg-tri"><div class="lg-i">🧠</div><div class="lg-n">Trivia ace</div></div>
+      <div class="lg lck" id="lg-500"><div class="lg-i">⭐</div><div class="lg-n">500 XP</div></div>
+      <div class="lg lck" id="lg-1000"><div class="lg-i">💎</div><div class="lg-n">1000 XP</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">💾 Guarda tu progreso</div>
+    <p style="font-size:12px;color:var(--gs3);margin-bottom:10px;">Exporta tu avance para no perderlo. Puedes cargarlo en otro celular o computador.</p>
+    <div class="btn-row">
+      <button class="btn btn-az" onclick="exportP()">⬇️ Exportar progreso (.json)</button>
+      <button class="btn btn-am" onclick="document.getElementById('imp-f').click()">📁 Cargar progreso guardado</button>
+      <input type="file" id="imp-f" accept=".json" style="display:none" onchange="importP(this)"/>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT COMPLETO ===== -->
+<script>
+// ===== ESTADO GLOBAL =====
+let xp=0,nivel=1;
+let tabsDone=new Set();
+let marcaColor='#003B8E',etColor='#003B8E';
+let avCfg={piel:'#F4C285',pelo:'corto',cpelo:'#1a0800',ropa:'uniforme',cropa:'#003B8E',acc:'',expr:'feliz'};
+let triScore=0,triIdx=0,triResp=false;
+
+const nicoMsgs=[
+  "¡Hola! Soy Nico, tengo 15 años y ya soy emprendedor. Voy a guiarlos paso a paso para que monten su negocio y vendan en los descansos. ¡Esto va a estar buenísimo!",
+  "¡La clave del éxito está en el producto! La Awa-K-Te Flow tiene diferencial porque nadie más la vende aquí. Completen la ficha y vean cómo todo toma forma.",
+  "¡La marca es el alma del negocio! Un buen nombre y slogan hacen que la gente los recuerde. ¡Ponle identidad, ponle corazón!",
+  "¡Ahora nos ponemos serios! Vamos a hacer la empresa legal (en versión escolar). Esto les enseña cómo funciona un negocio real en Colombia.",
+  "La etiqueta entra por los ojos antes de que el producto entre por la boca. ¡Una etiqueta bien hecha vende sola desde que la ven en la foto!",
+  "¡Los números no mienten! Saber cuánto gastas y cuánto ganas es la diferencia entre un negocio exitoso y uno que quiebra. ¡A calcular!",
+  "¡El marketing digital es su vendedor 24/7! Un buen TikTok puede vender más que 10 vendedores. Y lo mejor: ¡GRATIS con IA!",
+  "¡Las redes sociales son su vidriera virtual! Una cuenta bien manejada puede llenar de clientes los descansos antes de que llegue el día.",
+  "¡Tu avatar eres tú en modo emprendedor! Créalo y úsalo en TikTok, Instagram y WhatsApp. ¡Sin tener que salir en cámara!",
+  "¡El storyboard es el mapa del video! 6 imágenes + CapCut + Suno = un video profesional sin gastar un peso. ¡Manos a la obra!",
+  "¡Miren todo lo que lograron! De una idea a una empresa con producto, marca, redes y ventas reales. ESO es emprendimiento verdadero. ¡Orgullo del Nico!"
+];
+
+const niveles=[
+  {min:0,n:"Aprendiz Emprendedor"},
+  {min:100,n:"Emprendedor Activo"},
+  {min:300,n:"Innovador Costeño"},
+  {min:600,n:"Empresario en Formación"},
+  {min:1000,n:"CEO del Nico"},
+  {min:1500,n:"Master Chief Business"},
+  {min:2200,n:"Emprendedor Élite 🔥"}
+];
+
+// Prompts estáticos en español
+const SP=[
+  `Logo para marca estudiantil llamada "Awa-K-Te Flow", producto malteada de aguacate tropical, estilo caribeño colombiano fresco y juvenil, colores verde intenso y azul marino, diseño plano minimalista, tipografía en negrita, fondo blanco, sin texto adicional al nombre de la marca, estilo vector limpio`,
+  `Logo retro vintage para marca "Awa-K-Te Flow", estilo años 90 caribeño colombiano, con acento de palmera tropical, paleta de colores verde y amarillo dorado, tipografía manuscrita estilo artesanal, forma de escudo circular, fondo blanco, identidad de marca de alimentos artesanales`,
+  `Logo caricatura divertido para marca estudiantil "Awa-K-Te Flow", personaje aguacate animado sosteniendo un vaso de malteada, colores turquesa y verde lima, tipografía redondeada juguetona, estilo sticker, fondo blanco, audiencia adolescente colombiana`,
+  `Logo minimalista para startup estudiantil "Awa-K-Te Flow", silueta de aguacate integrada en la letra A, esquema de colores azul oscuro y dorado, fuente sans-serif moderna, diseño limpio y profesional, apto para empaque de producto alimenticio`,
+  `Fotografía publicitaria profesional de malteada de aguacate y maracuyá, vaso transparente alto con bebida verde cremosa, decorado con rodajas de aguacate y frutos tropicales, gotas de condensación en el vaso, fondo de follaje tropical verde vibrante con flores exóticas, iluminación dramática de estudio, fotografía de alimentos de alta gama, hiperrrealista, colores saturados y vibrantes`,
+  `Etiqueta de producto para vaso de 300 ml, marca "Awa-K-Te Flow", malteada de aguacate tropical, colores verde intenso y azul marino, diseño limpio y moderno, nombre de marca en negrita grande en la parte superior, lista de ingredientes en la parte inferior, formato rectángulo 6cm x 15cm, estilo etiqueta de alimentos`,
+  `Etiqueta artesanal en papel kraft para marca "Awa-K-Te Flow", ilustración dibujada a mano de aguacate y frutas tropicales, tonos verdes terrosos y naturales, estilo rústico, tipografía manuscrita, texto "Hecho con amor en Santa Marta"`,
+  `Flyer publicitario para marca estudiantil de alimentos "Awa-K-Te Flow", venta de malteadas de aguacate en colegio, precio "$3.500 COP", colores tropicales verde vibrante y azul caribeño, titular en negrita "¡YA LLEGÓ AL NICO!", aguacate animado feliz, estilo juvenil colombiano, formato A5`,
+  `Post cuadrado 1080x1080px para redes sociales, marca de malteadas "Awa-K-Te Flow", fotografía estilo flat lay de aguacate y frutas tropicales frescas, fondo verde pastel tropical, texto de marca superpuesto en tipografía moderna, slogan "La revolución del oro verde"`,
+  `Jingle tropical animado de 15 segundos para marca colombiana de alimentos "Awa-K-Te Flow", ritmos caribeños colombianos, marimba y percusión ligera, melodía alegre y energética, sin letra solo melodía pegajosa, música para publicidad en redes sociales`,
+  `Jingle pegajoso de 20 segundos en español estilo cumbia colombiana sobre malteada de aguacate marca "Awa-K-Te Flow", letra juvenil y divertida, mencionar "fresca", "rica", "Santa Marta", ritmo caribeño animado, audiencia adolescente costeña`
+];
+
+// ===== TABS =====
+function goTab(n){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.querySelectorAll('.tab')[n].classList.add('active');
+  // Inyectar Nico
+  const ids=['nico-inicio','nico-prod','nico-marca','nico-emp','nico-et','nico-cos','nico-mkt','nico-redes','nico-av','nico-story'];
+  const el=document.getElementById(ids[n]);
+  if(el&&!el.innerHTML) el.innerHTML=nicoBar(nicoMsgs[n]||nicoMsgs[0]);
+  // sync wa-nm
+  const wa=document.getElementById('wa-nm');
+  if(wa){const mn=document.getElementById('m-nm');if(mn)wa.textContent=mn.value.toUpperCase();}
+  calcC();
+}
+
+// ===== XP =====
+function addXP(amt,msg){
+  xp+=amt;
+  const prevNv=nivel;
+  nivel=1;
+  for(let i=0;i<niveles.length;i++){if(xp>=niveles[i].min)nivel=i+1;}
+  nivel=Math.min(nivel,niveles.length);
+  const pct=Math.min(100,Math.round((xp/2500)*100));
+  // header
+  document.getElementById('xp-num').textContent=xp;
+  document.getElementById('nv-num').textContent=nivel;
+  document.getElementById('pg-fill').style.width=pct+'%';
+  document.getElementById('pg-pct').textContent=pct+'%';
+  // logros tab
+  ['xp-lg','nv-lg'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=i===0?xp:nivel;});
+  const nt=document.getElementById('nv-tit');if(nt)nt.textContent=niveles[nivel-1]?.n||'';
+  const pfl=document.getElementById('pf-lg');if(pfl)pfl.style.width=pct+'%';
+  showModal(nivel>prevNv?'🏆':nivel>=6?'⭐':'⚡',nivel>prevNv?`¡Subiste a nivel ${nivel}! ${niveles[nivel-1]?.n}`:msg||'¡Ganaste XP!','+'+amt+' XP');
+  checkLogros();
+}
+
+function markTab(n){
+  tabsDone.add(n);
+  const tabs=document.querySelectorAll('.tab');
+  if(tabs[n]&&!tabs[n].querySelector('.ck')){
+    const ck=document.createElement('span');ck.className='ck';ck.textContent='✓';tabs[n].appendChild(ck);
+  }
+  checkLogros();
+}
+
+function checkLogros(){
+  const map={0:xp>=50,1:tabsDone.has(1),2:tabsDone.has(2),3:tabsDone.has(3),4:tabsDone.has(4),5:tabsDone.has(5),6:tabsDone.has(6),7:tabsDone.has(7),8:tabsDone.has(8),9:tabsDone.has(9),10:tabsDone.size>=10,'tri':triScore>0,'500':xp>=500,'1000':xp>=1000};
+  for(const[k,v] of Object.entries(map)){
+    const el=document.getElementById('lg-'+k);
+    if(el&&v&&el.classList.contains('lck')){el.classList.remove('lck');el.classList.add('unl');}
+  }
+}
+
+// ===== MODAL / TOAST =====
+function showModal(ico,msg,xpT){
+  document.getElementById('m-ico').textContent=ico;
+  document.getElementById('m-msg').textContent=msg;
+  document.getElementById('m-xp').textContent=xpT;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+// ===== TRIVIA =====
+const triQ=[
+  {q:"¿Cuál es el primer paso para crear un negocio exitoso?",os:["Comprar todo de una vez","Identificar un problema o necesidad","Poner el precio más barato","Publicar en redes sin producto"],r:1},
+  {q:"¿Qué es un diferencial de producto?",os:["El precio más bajo","Lo que hace ÚNICO tu producto","El logo más bonito","El nombre más largo"],r:1},
+  {q:"¿Qué tipo de empresa es más fácil de crear en Colombia?",os:["S.A. (Sociedad Anónima)","SRL","SAS (Sociedad por Acciones Simplificada)","Empresa Unipersonal"],r:2},
+  {q:"¿Cuál es la fórmula de la ganancia?",os:["Ganancia = Costo + Precio","Ganancia = Precio de venta - Costo","Ganancia = Costo × 2","Ganancia = lo que quede"],r:1},
+  {q:"¿Qué es el punto de equilibrio?",os:["El mejor precio posible","Las unidades mínimas para no perder dinero","Cuando ganas el doble","El punto donde el precio y el costo son iguales"],r:1},
+  {q:"¿A qué hora es mejor publicar en Instagram en Colombia?",os:["3 AM","2 PM entre semana","7 AM, 12 PM o 7 PM","Solo los domingos"],r:2},
+  {q:"¿Qué hace el 'Hook' en un TikTok?",os:["Da la información del precio","Detiene el scroll en los primeros 3 segundos","Es el nombre de un baile","Es el hashtag principal"],r:1},
+];
+function loadTrivia(){
+  const q=triQ[triIdx%triQ.length];
+  document.getElementById('t-q').textContent=q.q;
+  document.getElementById('t-fb').textContent='';
+  const os=document.getElementById('t-os');os.innerHTML='';
+  q.os.forEach((o,i)=>{
+    const d=document.createElement('div');d.className='tv-o';d.textContent=o;
+    d.onclick=()=>{
+      if(triResp)return;triResp=true;
+      if(i===q.r){d.classList.add('ok');triScore+=10;document.getElementById('t-sc').textContent=triScore;document.getElementById('t-fb').textContent='¡Correcto! +10 pts 🎉';addXP(15,'¡Respuesta correcta! 🧠');document.getElementById('lg-tri')?.classList.replace('lck','unl');}
+      else{d.classList.add('mal');os.children[q.r].classList.add('ok');document.getElementById('t-fb').textContent='¡Casi! Sigue intentando 💪';}
+      setTimeout(()=>{triIdx++;triResp=false;loadTrivia();},2000);
+    };
+    os.appendChild(d);
+  });
+}
+
+// ===== COSTOS =====
+function calcC(){
+  const ins=document.querySelectorAll('#cos-body input[type=number]');if(!ins.length)return;
+  let tot=0;ins.forEach(i=>tot+=Number(i.value)||0);
+  const prec=Math.ceil(tot*1.6/100)*100,gan=prec-tot;
+  const f=n=>'$'+n.toLocaleString('es-CO');
+  const s=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=f(v);};
+  s('c-tot',tot);s('c-prec',prec);s('c-gan',gan);s('r-cos',tot);s('r-gan',gan);
+  calcEq();
+}
+function calcEq(){
+  const ins=document.querySelectorAll('#cos-body input[type=number]');
+  let tot=0;ins.forEach(i=>tot+=Number(i.value)||0);
+  const prec=Math.ceil(tot*1.6/100)*100,gan=prec-tot;
+  const gf=Number(document.getElementById('gf')?.value)||0;
+  const eq=gan>0?Math.ceil(gf/gan):99;
+  const el=document.getElementById('eq-u');if(el)el.textContent=eq;
+}
+function calcR(inp){
+  const fila=inp.closest('tr');const u=Number(inp.value)||0;
+  const pv=parseInt((document.getElementById('c-prec')?.textContent||'3500').replace(/\D/g,''))||3500;
+  const ct=parseInt((document.getElementById('c-tot')?.textContent||'2200').replace(/\D/g,''))||2200;
+  fila.querySelector('.ri').textContent='$'+(u*pv).toLocaleString('es-CO');
+  fila.querySelector('.rg').textContent='$'+(u*(pv-ct)).toLocaleString('es-CO');
+  calcR2();
+}
+function calcR2(){
+  let ti=0,tg2=0,tg=0;
+  document.querySelectorAll('#reg-b tr:not(:last-child)').forEach(r=>{
+    ti+=parseInt((r.querySelector('.ri')?.textContent||'0').replace(/\D/g,''))||0;
+    tg2+=Number(r.querySelectorAll('input')[1]?.value)||0;
+    tg+=parseInt((r.querySelector('.rg')?.textContent||'0').replace(/\D/g,''))||0;
+  });
+  const s=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent='$'+v.toLocaleString('es-CO');};
+  s('t-ri',ti);s('t-rg2',tg2);s('t-rg',tg);
+}
+
+// ===== VISTAS EN VIVO =====
+function updPreview(){
+  const n=document.getElementById('m-nm')?.value||'Awa-K-Te Flow';
+  const s=document.getElementById('m-sl')?.value||'';
+  const pn=document.getElementById('pv-nm');const ps=document.getElementById('pv-sl');
+  if(pn)pn.textContent=n;if(ps)ps.textContent=s;
+  const wa=document.getElementById('wa-nm');if(wa)wa.textContent=n.toUpperCase();
+}
+function updEt(){
+  const map=[['et-n','etn'],['et-s','ets'],['et-i','eti'],['et-v','etv'],['et-f','etf']];
+  map.forEach(([a,b])=>{const s=document.getElementById(a);const d=document.getElementById(b);if(s&&d)d.textContent=s.value;});
+}
+
+// ===== COLORES =====
+function pickMC(el){document.querySelectorAll('#marca-cp .cs').forEach(s=>s.classList.remove('sel'));el.classList.add('sel');applyMC(el.dataset.c);}
+function applyMC(c){marcaColor=c;const pr=document.getElementById('marca-prev');const pn=document.getElementById('pv-nm');if(pr)pr.style.borderLeftColor=c;if(pn)pn.style.color=c;document.getElementById('mc-cust').value=c;}
+function pickEC(el){document.querySelectorAll('#et-cp .cs').forEach(s=>s.classList.remove('sel'));el.classList.add('sel');applyEC(el.dataset.c);}
+function applyEC(c){etColor=c;const et=document.getElementById('et-el');if(et){et.style.borderColor=c;const n=et.querySelector('.et-nm');if(n)n.style.color=c;const d=document.getElementById('etd');if(d)d.style.background=c;}}
+
+// ===== MINUTA =====
+function v(id){return document.getElementById(id)?.value||'';}
+function genMinuta(){
+  const emp=v('mn-e'),soc=v('mn-s'),obj=v('mn-o'),cap=Number(v('mn-c')).toLocaleString('es-CO'),rep=v('mn-r'),fec=v('mn-f');
+  const sarr=soc.split(',').map(s=>s.trim());
+  const slist=sarr.map((s,i)=>`<strong>${i+1}. ${s}</strong>, estudiante de grado noveno, IED Nicolás Buenaventura`).join('<br/>');
+  document.getElementById('mn-html').innerHTML=`<h3>MINUTA DE CONSTITUCIÓN<br/>SOCIEDAD POR ACCIONES SIMPLIFICADA — SAS<br/>${emp}</h3><p>En la ciudad de <strong>Santa Marta</strong>, los suscritos:</p><p>${slist}</p><p>Deciden constituir una SAS bajo estas cláusulas:</p><p><strong>PRIMERA – RAZÓN SOCIAL:</strong> ${emp}</p><p><strong>SEGUNDA – OBJETO SOCIAL:</strong> ${obj}</p><p><strong>TERCERA – DOMICILIO:</strong> Santa Marta, Colombia.</p><p><strong>CUARTA – CAPITAL:</strong> $${cap} COP aportado en partes iguales.</p><p><strong>QUINTA – REPRESENTANTE LEGAL:</strong> ${rep}</p><p><strong>SEXTA – CÓDIGO CIIU:</strong> 5611 — Expendio de comidas preparadas.</p><p style="margin-top:14px;">Firman en <strong>${fec}</strong>:</p>${sarr.map(s=>`<p>${s}: ___________________________</p>`).join('')}<p style="margin-top:12px;font-size:10px;color:#888;">Documento educativo · IED Nicolás Buenaventura · Grado 9°</p>`;
+  document.getElementById('mn-card').style.display='block';
+}
+
+// ===== AVATAR =====
+function setAv(tipo,el,val){el.closest('.og').querySelectorAll('.ob').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');avCfg[tipo]=val;drawAv();buildAvPrompt();}
+function setAvC(tipo,el,val){el.closest('.cr').querySelectorAll('.cs').forEach(s=>s.classList.remove('sel'));el.classList.add('sel');avCfg[tipo]=val;drawAv();buildAvPrompt();}
+function setAvCu(tipo,val){avCfg[tipo]=val;drawAv();buildAvPrompt();}
+
+function drawAv(){
+  const c=document.getElementById('av-c');if(!c)return;
+  const ctx=c.getContext('2d');ctx.clearRect(0,0,150,190);
+  ctx.fillStyle=avCfg.cropa;ctx.beginPath();ctx.roundRect(28,102,94,75,10);ctx.fill();
+  ctx.fillStyle=avCfg.piel;ctx.fillRect(56,94,38,20);
+  ctx.beginPath();ctx.ellipse(75,74,36,40,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=avCfg.cpelo;
+  if(avCfg.pelo==='corto'){ctx.beginPath();ctx.ellipse(75,46,34,17,0,Math.PI,0);ctx.fill();}
+  else if(avCfg.pelo==='rizado'){for(let a=0;a<Math.PI;a+=0.38){ctx.beginPath();ctx.arc(75+Math.cos(a)*28,47-Math.sin(a)*7,9,0,Math.PI*2);ctx.fill();}}
+  else if(avCfg.pelo==='largo'){ctx.beginPath();ctx.ellipse(75,45,34,16,0,Math.PI,0);ctx.fill();ctx.fillRect(39,55,9,50);ctx.fillRect(102,55,9,50);}
+  else if(avCfg.pelo==='afro'){ctx.beginPath();ctx.ellipse(75,47,42,33,0,0,Math.PI*2);ctx.fill();}
+  else if(avCfg.pelo==='trenzas'){ctx.beginPath();ctx.ellipse(75,45,34,16,0,Math.PI,0);ctx.fill();ctx.fillRect(39,55,8,56);ctx.fillRect(103,55,8,56);}
+  else if(avCfg.pelo==='gorra'){ctx.fillStyle='#003B8E';ctx.beginPath();ctx.ellipse(75,46,38,12,0,Math.PI,0);ctx.fill();ctx.fillRect(37,46,76,12);ctx.fillRect(30,54,22,7);}
+  ctx.fillStyle='#1a1a1a';
+  if(avCfg.expr==='cool'){ctx.fillRect(55,68,17,8);ctx.fillRect(78,68,17,8);}
+  else{ctx.beginPath();ctx.ellipse(59,72,6,7,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(91,72,6,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(57,70,2,3,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(89,70,2,3,0,0,Math.PI*2);ctx.fill();}
+  ctx.strokeStyle='#333';ctx.lineWidth=2;ctx.lineCap='round';
+  if(avCfg.expr==='feliz'||avCfg.expr==='emocionado'){ctx.beginPath();ctx.arc(75,84,13,0.15,Math.PI-0.15);ctx.stroke();}
+  else if(avCfg.expr==='serio'){ctx.beginPath();ctx.moveTo(62,86);ctx.lineTo(88,86);ctx.stroke();}
+  else{ctx.beginPath();ctx.arc(75,84,9,0,Math.PI);ctx.stroke();}
+  ctx.fillStyle=avCfg.cropa;ctx.beginPath();ctx.roundRect(6,108,26,48,8);ctx.fill();ctx.beginPath();ctx.roundRect(118,108,26,48,8);ctx.fill();
+  ctx.fillStyle=avCfg.piel;ctx.beginPath();ctx.ellipse(19,161,11,11,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(131,161,11,11,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#1a2e50';ctx.beginPath();ctx.roundRect(38,177,28,9,3);ctx.fill();ctx.beginPath();ctx.roundRect(84,177,28,9,3);ctx.fill();
+  // mochila amarilla
+  ctx.fillStyle='#FFD700';ctx.beginPath();ctx.roundRect(114,102,20,52,6);ctx.fill();ctx.fillStyle='#003B8E';ctx.fillRect(116,116,16,3);
+  // vaso
+  ctx.fillStyle='#4ade80';ctx.globalAlpha=.85;ctx.beginPath();ctx.roundRect(13,142,14,17,3);ctx.fill();ctx.fillStyle='#bbf7d0';ctx.globalAlpha=.9;ctx.beginPath();ctx.roundRect(14,143,12,8,2);ctx.fill();ctx.globalAlpha=1;
+  // accesorios
+  if(avCfg.acc==='gafas'){ctx.strokeStyle='#222';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(59,74,13,9,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(91,74,13,9,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(72,74);ctx.lineTo(78,74);ctx.stroke();}
+  else if(avCfg.acc==='corona'){ctx.fillStyle='#FFD700';ctx.beginPath();ctx.moveTo(40,48);ctx.lineTo(48,34);ctx.lineTo(60,45);ctx.lineTo(75,30);ctx.lineTo(90,45);ctx.lineTo(102,34);ctx.lineTo(110,48);ctx.closePath();ctx.fill();}
+  else if(avCfg.acc==='auriculares'){ctx.strokeStyle='#222';ctx.lineWidth=3;ctx.beginPath();ctx.arc(75,64,40,Math.PI*1.1,Math.PI*1.9);ctx.stroke();ctx.fillStyle='#333';ctx.beginPath();ctx.ellipse(35,64,7,11,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(115,64,7,11,0,0,Math.PI*2);ctx.fill();}
+  else if(avCfg.acc==='celular'){ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.roundRect(122,135,10,16,2);ctx.fill();ctx.fillStyle='#60a5fa';ctx.fillRect(123,136,8,13);}
+}
+
+function buildAvPrompt(){
+  const pm={'#F4C285':'tono de piel claro','#C68642':'tono de piel marrón medio','#7B3F00':'tono de piel oscuro'};
+  const pp={corto:'cabello corto',rizado:'cabello rizado',largo:'cabello largo',afro:'cabello estilo afro',trenzas:'cabello trenzado',gorra:'usando gorra azul'};
+  const pr={uniforme:'uniforme escolar azul marino',casual:'camiseta casual colorida',deporte:'ropa deportiva',delantal:'delantal blanco de chef',formal:'camisa y blazer formal',ejecutivo:'traje de negocios'};
+  const pa={'':'','gafas':'usando gafas de sol','auriculares':'usando audífonos','celular':'sosteniendo un celular','mochila':'usando una mochila','corona':'usando una corona dorada'};
+  const pe={feliz:'expresión feliz y sonriente',cool:'expresión cool y relajada',emocionado:'expresión emocionada con ojos grandes',serio:'expresión seria y confiada'};
+  const marca=document.getElementById('m-nm')?.value||'Awa-K-Te Flow';
+  const txt=`Personaje avatar de caricatura, estudiante colombiano adolescente de 15 años, ${pm[avCfg.piel]||'tono medio'}, ${pp[avCfg.pelo]||'cabello corto'} color ${avCfg.cpelo}, usando ${pr[avCfg.ropa]||'uniforme escolar'} color ${avCfg.cropa}, ${pa[avCfg.acc]||''}, ${pe[avCfg.expr]||'expresión feliz'}, sosteniendo un vaso de malteada de aguacate etiquetado "${marca}", estilo diseño plano caricatura, fondo blanco, arte estilo sticker, adecuado para promoción en redes sociales`.replace(/\s{2,}/g,' ').trim();
+  const el=document.getElementById('av-prompt');if(el)el.textContent=txt;
+}
+
+function copyAvP(){const el=document.getElementById('av-prompt');if(!el)return;copyTxt(el.textContent,'¡Prompt de avatar copiado! Pégalo en Ideogram 🚀');}
+
+// ===== COPIAR =====
+function copyP(el){const txt=el.innerText||el.textContent;copyTxt(txt,'¡Prompt copiado! Pégalo en la herramienta IA 🚀');addXP(15,'¡Prompt copiado!');}
+function cpStatic(idx){copyTxt(SP[idx]||'','¡Prompt copiado! Pégalo en la herramienta IA 🚀');addXP(20,'¡Prompt copiado!');}
+function copyTxt(txt,msg){
+  navigator.clipboard.writeText(txt).then(()=>toast(msg)).catch(()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);toast(msg);});
+}
+
+// ===== DESCARGAS =====
+function dlFicha(){const txt=`FICHA DEL PRODUCTO — IED Nicolás Buenaventura · Grado 9°\n${'='.repeat(45)}\nNombre: ${v('p-nm')}\nDiferencial: ${v('p-dif')}\nIngredientes: ${v('p-ing')}\nPúblico objetivo: ${v('p-pub')}\nPropuesta de valor: ${v('p-val')}`;dlTxt(txt,'ficha_producto.txt');}
+function dlMarca(){const txt=`FICHA DE MARCA — IED Nicolás Buenaventura · Grado 9°\n${'='.repeat(45)}\nNombre: ${v('m-nm')}\nSlogan: ${v('m-sl')}\nPersonalidad: ${v('m-per')}\nColor principal: ${marcaColor}\nHistoria: ${v('m-his')}`;dlTxt(txt,'ficha_marca.txt');}
+function dlMinuta(){const el=document.getElementById('mn-html');if(!el?.innerHTML)genMinuta();const win=window.open('');win.document.write(`<html><head><title>Minuta</title><style>body{font-family:Georgia,serif;max-width:680px;margin:40px auto;padding:20px;line-height:2;font-size:14px;}</style></head><body>${document.getElementById('mn-html').innerHTML}</body></html>`);win.document.close();setTimeout(()=>win.print(),400);}
+function dlEtiqueta(){const et=document.getElementById('et-el');if(!et)return;const win=window.open('');win.document.write(`<html><head><title>Etiqueta</title><style>body{display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Nunito',sans-serif;background:#f5f5f5;}.et-el{border:3px solid ${etColor};border-radius:16px;padding:16px;width:240px;text-align:center;background:#fff;}.et-nm{font-size:24px;font-weight:900;color:${etColor};}.et-sl{font-size:11px;color:#666;font-style:italic;}.et-dv{height:3px;background:${etColor};border-radius:2px;margin:6px 0;}.et-in{font-size:10px;text-align:left;line-height:1.7;}.et-ft{font-size:9px;color:#999;margin-top:6px;}</style></head><body>${et.outerHTML}</body></html>`);win.document.close();setTimeout(()=>win.print(),400);}
+function dlCostos(){let rows='';document.querySelectorAll('#cos-body tr').forEach(r=>{const l=r.cells[0]?.textContent;const val=r.querySelector('input')?.value||'0';rows+=`${l}: $${Number(val).toLocaleString('es-CO')}\n`;});const txt=`TABLA DE COSTOS — IED Nicolás Buenaventura · Grado 9°\n${'='.repeat(45)}\n${rows}\nCosto total: ${document.getElementById('c-tot')?.textContent}\nPrecio de venta: ${document.getElementById('c-prec')?.textContent}\nGanancia: ${document.getElementById('c-gan')?.textContent}\nPunto de equilibrio: ${document.getElementById('eq-u')?.textContent} unidades`;dlTxt(txt,'tabla_costos.txt');}
+function dlStory(){const txt=`STORYBOARD — ${v('m-nm')||'Awa-K-Te Flow'}\nIED Nicolás Buenaventura · Grado 9°\n${'='.repeat(45)}\nESCENA 1 (0-3s): Avatar aburrido · Texto: "¿Otro recreo igual? 😩"\nESCENA 2 (3-6s): Huele algo rico · Texto: "Espera... ¿qué es ese olor?"\nESCENA 3 (6-9s): Corre · Texto: "¡Llegó al Nico!"\nESCENA 4 (9-13s): Primer plano del producto fotorrealista\nESCENA 5 (13-17s): Toma la malteada · Texto: "¡La revolución del oro verde!"\nESCENA 6 (17-20s): Datos: precio, lugar, usuario de redes\n\nHERRAMIENTAS GRATUITAS:\nImágenes: Ideogram.ai · Video: CapCut IA · Música: Suno.com · Recortes: Remove.bg\nTODO GRATIS DESDE EL CELULAR`;dlTxt(txt,'storyboard.txt');}
+function dlTxt(txt,nm){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=nm;a.click();}
+
+// ===== PROGRESO =====
+function exportP(){const d={xp,nivel,tabsDone:Array.from(tabsDone),marcaColor,etColor,avCfg,prod:{n:v('p-nm'),d:v('p-dif')},marca:{n:v('m-nm'),s:v('m-sl')}};dlTxt(JSON.stringify(d,null,2),'progreso_awakteflow.json');}
+function importP(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);xp=d.xp||0;nivel=d.nivel||1;tabsDone=new Set(d.tabsDone||[]);marcaColor=d.marcaColor||'#003B8E';etColor=d.etColor||'#003B8E';if(d.avCfg)avCfg={...avCfg,...d.avCfg};document.getElementById('xp-num').textContent=xp;document.getElementById('nv-num').textContent=nivel;const pct=Math.min(100,Math.round((xp/2500)*100));document.getElementById('pg-fill').style.width=pct+'%';document.getElementById('pg-pct').textContent=pct+'%';tabsDone.forEach(n=>markTab(n));checkLogros();drawAv();buildAvPrompt();toast('✅ ¡Progreso cargado correctamente!');}catch(e){toast('❌ Error al cargar el archivo');}};r.readAsText(f);}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded',()=>{
+  // Inyectar Nico en inicio
+  const ni=document.getElementById('nico-inicio');
+  if(ni)ni.innerHTML=nicoBar(nicoMsgs[0]);
+  loadTrivia();
+  calcC();
+  drawAv();
+  buildAvPrompt();
+});
+</script>
+</body>
+</html>
